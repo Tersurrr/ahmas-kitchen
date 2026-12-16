@@ -20,6 +20,7 @@ export default function FoodModal({
 }) {
   const [quantity, setQuantity] = useState(1);
   const [instructions, setInstructions] = useState("");
+  const [selectedSides, setSelectedSides] = useState<string[]>([]);
   const addItem = useCart((s) => s.addItem);
   const image = item.menu_images?.[0]?.url;
   const options = sortedOptions(item);
@@ -35,6 +36,7 @@ export default function FoodModal({
       setSelectedOptionId(getDefaultOption(item)?.id ?? null);
       setQuantity(1);
       setInstructions("");
+      setSelectedSides([]);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, item.id]);
@@ -42,6 +44,15 @@ export default function FoodModal({
   const selectedOption = options.find((o) => o.id === selectedOptionId) || null;
   const unitPrice = hasOptions ? selectedOption?.price ?? 0 : item.price;
   const canAdd = item.is_available && (!hasOptions || !!selectedOption);
+  const sideChoices = item.side_choices ?? [];
+  const chosenSides = sideChoices.filter((side) => selectedSides.includes(side.menuItemId));
+  const sidesPrice = chosenSides.reduce((sum, side) => sum + side.price, 0);
+
+  function toggleSide(id: string) {
+    setSelectedSides((current) =>
+      current.includes(id) ? current.filter((s) => s !== id) : [...current, id]
+    );
+  }
 
   function handleAdd() {
     if (!canAdd) return;
@@ -55,6 +66,17 @@ export default function FoodModal({
       quantity,
       specialInstructions: instructions || undefined,
     });
+    // Each chosen side becomes its own cart line, one per dish ordered.
+    for (const side of chosenSides) {
+      addItem({
+        menuItemId: side.menuItemId,
+        optionId: side.optionId,
+        optionName: side.optionName,
+        name: side.name,
+        price: side.price,
+        quantity,
+      });
+    }
     onClose();
   }
 
@@ -156,9 +178,42 @@ export default function FoodModal({
                 </div>
               )}
 
+              {sideChoices.length > 0 && (
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-on-surface-variant mb-1.5">
+                    Add a side{" "}
+                    <span className="text-secondary normal-case font-normal">(optional)</span>
+                  </p>
+                  <div className="space-y-2">
+                    {sideChoices.map((side) => {
+                      const active = selectedSides.includes(side.menuItemId);
+                      return (
+                        <button
+                          key={side.menuItemId}
+                          type="button"
+                          role="checkbox"
+                          aria-checked={active}
+                          onClick={() => toggleSide(side.menuItemId)}
+                          className={`w-full flex items-center justify-between rounded-lg border px-4 py-3 text-sm transition-colors ${
+                            active
+                              ? "border-secondary bg-secondary/10"
+                              : "border-outline-variant hover:bg-surface-container-low"
+                          }`}
+                        >
+                          <span className={`font-medium ${active ? "text-primary" : "text-on-surface"}`}>
+                            {side.name}
+                          </span>
+                          <span className="font-semibold text-primary">+{formatCurrency(side.price)}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
               <div className="flex items-center justify-between">
                 <span className="font-display text-xl font-bold text-primary">
-                  {formatCurrency(unitPrice)}
+                  {formatCurrency(unitPrice + sidesPrice)}
                 </span>
                 <div className="flex items-center gap-3 bg-surface-container-low rounded-full px-3 py-1.5">
                   <button
@@ -203,7 +258,7 @@ export default function FoodModal({
                   ? "Currently Unavailable"
                   : hasOptions && !selectedOption
                   ? "Select an option"
-                  : `Add to Cart — ${formatCurrency(unitPrice * quantity)}`}
+                  : `Add to Cart — ${formatCurrency((unitPrice + sidesPrice) * quantity)}`}
               </button>
             </div>
           </motion.div>

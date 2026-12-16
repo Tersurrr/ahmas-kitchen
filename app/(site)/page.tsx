@@ -10,9 +10,7 @@ import { getCategories, getMenuItems, getVideos } from "@/lib/data";
 import { createPageMetadata, webPageStructuredData } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
 
-// Menu/category/video data changes rarely; revalidate once a minute instead of
-// hitting Supabase on every request (this route reads cookies via the
-// Supabase server client, which otherwise forces fully dynamic rendering).
+// Menu and video data come from the Google Sheet; revalidate once a minute
 export const revalidate = 60;
 
 const title = "Amahs Kitchen | Authentic African Restaurant in Massachusetts";

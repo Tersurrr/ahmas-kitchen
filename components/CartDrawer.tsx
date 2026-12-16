@@ -8,7 +8,7 @@ import { formatCurrency } from "@/lib/whatsapp";
 import { useState } from "react";
 
 import CheckoutModal from "./CheckoutModal";
-import { MAX_ITEM_QUANTITY, MAX_ORDER_LINES } from "@/lib/order-validation";
+import { MAX_ITEM_QUANTITY, MAX_ORDER_LINES } from "@/lib/cart-limits";
 
 export default function CartDrawer() {
   const { items, isOpen, closeCart, increment, decrement, removeItem, subtotal } = useCart();

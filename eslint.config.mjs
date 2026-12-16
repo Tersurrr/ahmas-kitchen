@@ -17,6 +17,5 @@ export default defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
-    "app/admin/page.tsx.backup.html",
   ]),
 ]);
