@@ -5,7 +5,6 @@ import { useEffect, useState } from "react";
 import {
   ArrowUpRight,
   ClipboardList,
-  Clapperboard,
   PackagePlus,
   Tag,
   UtensilsCrossed,
@@ -15,17 +14,16 @@ import { formatCurrency } from "@/lib/whatsapp";
 import type { OrderRecord } from "@/lib/types";
 
 export default function AdminOverviewPage() {
-  const [stats, setStats] = useState({ items: 0, categories: 0, videos: 0, orders: 0 });
+  const [stats, setStats] = useState({ items: 0, categories: 0, orders: 0 });
   const [recentOrders, setRecentOrders] = useState<OrderRecord[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     async function loadDashboard() {
       const supabase = createClient();
-      const [itemsRes, categoriesRes, videosRes, ordersRes, recentRes] = await Promise.all([
+      const [itemsRes, categoriesRes, ordersRes, recentRes] = await Promise.all([
         supabase.from("menu_items").select("id", { count: "exact", head: true }),
         supabase.from("categories").select("id", { count: "exact", head: true }),
-        supabase.from("videos").select("id", { count: "exact", head: true }),
         supabase.from("orders").select("id", { count: "exact", head: true }),
         supabase.from("orders").select("*").order("created_at", { ascending: false }).limit(6),
       ]);
@@ -33,7 +31,6 @@ export default function AdminOverviewPage() {
       setStats({
         items: itemsRes.count || 0,
         categories: categoriesRes.count || 0,
-        videos: videosRes.count || 0,
         orders: ordersRes.count || 0,
       });
       setRecentOrders((recentRes.data as OrderRecord[]) || []);
@@ -46,7 +43,6 @@ export default function AdminOverviewPage() {
   const cards = [
     { label: "Menu items", value: stats.items, icon: UtensilsCrossed, href: "/admin/menu" },
     { label: "Categories", value: stats.categories, icon: Tag, href: "/admin/categories" },
-    { label: "Videos", value: stats.videos, icon: Clapperboard, href: "/admin/videos" },
     { label: "Orders", value: stats.orders, icon: ClipboardList, href: "/admin/orders" },
   ];
 

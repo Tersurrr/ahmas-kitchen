@@ -8,7 +8,6 @@ import {
   LayoutDashboard,
   UtensilsCrossed,
   Tag,
-  Clapperboard,
   ClipboardList,
   Settings,
   LogOut,
@@ -20,7 +19,6 @@ const links = [
   { href: "/admin", label: "Overview", icon: LayoutDashboard },
   { href: "/admin/menu", label: "Menu Items", icon: UtensilsCrossed },
   { href: "/admin/categories", label: "Categories", icon: Tag },
-  { href: "/admin/videos", label: "Videos", icon: Clapperboard },
   { href: "/admin/orders", label: "Orders", icon: ClipboardList },
   { href: "/admin/settings", label: "Settings", icon: Settings },
 ];

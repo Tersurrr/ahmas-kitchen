@@ -111,6 +111,28 @@ export default function AdminSettingsPage() {
           <Field label="Instagram URL" value={settings.instagram_url || ""} onChange={(v) => update("instagram_url", v)} />
         </div>
 
+        <div className="space-y-4 rounded-lg border border-outline-variant/40 p-4">
+          <div>
+            <p className="text-sm font-semibold text-primary">Order on delivery apps</p>
+            <p className="mt-1 text-xs text-on-surface-variant">
+              Paste the full link to your store page (starting with https://). Leave it empty until
+              the store is live: the website shows &quot;Coming soon&quot; instead.
+            </p>
+          </div>
+          <Field
+            label="DoorDash store link"
+            value={settings.doordash_url || ""}
+            onChange={(v) => update("doordash_url", v.trim() || null)}
+            type="url"
+          />
+          <Field
+            label="Uber Eats store link"
+            value={settings.uber_eats_url || ""}
+            onChange={(v) => update("uber_eats_url", v.trim() || null)}
+            type="url"
+          />
+        </div>
+
         {error && <p className="text-sm text-red-600">{error}</p>}
 
         <button
