@@ -2,7 +2,6 @@ import Header from "@/components/Header";
 import BottomNav from "@/components/BottomNav";
 import CartDrawer from "@/components/CartDrawer";
 import AddedToCartToast from "@/components/AddedToCartToast";
-import WelcomeNotification from "@/components/WelcomeNotification";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import { getSiteInfo } from "@/lib/data";
@@ -23,7 +22,6 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <BottomNav />
       <CartDrawer />
       <AddedToCartToast />
-      <WelcomeNotification />
     </>
   );
 }
