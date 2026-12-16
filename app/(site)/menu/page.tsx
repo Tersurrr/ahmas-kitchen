@@ -26,6 +26,12 @@ export default async function MenuPage() {
   const [categories, items] = await Promise.all([getCategories(), getMenuItems()]);
   const primaryMenuImage = items.find((item) => item.menu_images?.[0]?.url)
     ?.menu_images?.[0]?.url;
+  // "Featured" comes first, like the featured row on DoorDash; the dishes also stay
+  // in their own categories.
+  const featured = items.filter((item) => item.is_featured);
+  const navCategories = featured.length
+    ? [{ id: "featured", name: "Featured", slug: "featured", sort_order: -1 }, ...categories]
+    : categories;
   const itemsByCategory = new Map<string, typeof items>();
   for (const item of items) {
     if (!item.category_id) continue;
@@ -61,7 +67,7 @@ export default async function MenuPage() {
           </p>
         </div>
 
-        {categories.length > 0 && <CategoryNav categories={categories} />}
+        {navCategories.length > 0 && <CategoryNav categories={navCategories} />}
 
         <div className="max-w-container-max mx-auto px-4 md:px-gutter py-10 space-y-16">
           {items.length === 0 ? (
@@ -69,8 +75,9 @@ export default async function MenuPage() {
               Our menu is being freshly prepared. Check back soon.
             </p>
           ) : (
-            categories.map((category) => {
-              const categoryItems = itemsByCategory.get(category.id) ?? [];
+            [{ id: "featured", name: "Featured", slug: "featured", sort_order: -1 }, ...categories].map((category) => {
+              const categoryItems =
+                category.id === "featured" ? featured : itemsByCategory.get(category.id) ?? [];
               if (categoryItems.length === 0) return null;
 
               return (

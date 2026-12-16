@@ -46,14 +46,14 @@ export default async function DeliveryMenuPage() {
             </h2>
             <p className="text-sm text-on-surface-variant mt-1 mb-4">{section.blurb}</p>
             <ul className="divide-y divide-outline-variant">
-              {section.items.map(({ item, options, fromPrice }) => {
+              {section.items.map(({ item, displayName, options, fromPrice }) => {
                 const image = item.menu_images?.[0]?.url;
                 return (
                   <li key={item.id} className="py-4 flex gap-4">
                     <div className="flex-1 min-w-0">
                       <div className="flex justify-between gap-4">
                         <h3 className="font-semibold text-primary">
-                          {item.name.trim()}
+                          {displayName}
                           {!item.is_available && (
                             <span className="ml-2 text-xs font-semibold text-red-600">Sold out</span>
                           )}
@@ -62,7 +62,7 @@ export default async function DeliveryMenuPage() {
                           <span className="font-semibold text-primary shrink-0">{formatCurrency(fromPrice)}</span>
                         )}
                       </div>
-                      {options.length === 1 && (
+                      {options.length === 1 && !displayName.includes(options[0].name.trim()) && (
                         <p className="text-xs text-on-surface-variant">{options[0].name.trim()}</p>
                       )}
                       {item.description && (
@@ -77,6 +77,12 @@ export default async function DeliveryMenuPage() {
                             </li>
                           ))}
                         </ul>
+                      )}
+                      {(item.side_choices?.length ?? 0) > 0 && (
+                        <p className="mt-2 text-xs text-on-surface-variant">
+                          <span className="font-semibold">Recommended sides (optional):</span>{" "}
+                          {item.side_choices!.map((side) => `${side.name} +${formatCurrency(side.price)}`).join(" · ")}
+                        </p>
                       )}
                     </div>
                     {image && (

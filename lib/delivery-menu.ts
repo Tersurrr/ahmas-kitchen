@@ -9,7 +9,9 @@ import { sortedOptions } from "@/lib/menu-options";
  * Fish Meals, Main Dishes, Sides, Soups, …). DoorDash only accepts menus made mostly
  * of hot, prepared food, so this page:
  *  - leaves out the Ingredients category and any raw/grocery items,
- *  - in the Catering category, lists every tray size,
+ *  - leaves out any dish whose "Show on DoorDash" setting is off,
+ *  - in the Catering category, lists each item's Large Tray, named like
+ *    "Ndole (Large Tray)" (the way DoorDash restaurants such as Sahel list trays),
  *  - everywhere else, lists only single-order sizes (a tray size that is still attached
  *    to a plate or bowl is left for the Catering section).
  */
@@ -40,6 +42,8 @@ const blurbs: [RegExp, string][] = [
 
 export type DeliveryMenuItem = {
   item: MenuItem;
+  /** Name to show (Catering trays become "Ndole (Large Tray)"). */
+  displayName: string;
   options: MenuItemOption[];
   /** Price of the cheapest listed size. */
   fromPrice: number;
@@ -76,13 +80,22 @@ export function buildDeliveryMenu(categories: Category[], items: MenuItem[]): De
         .sort((a, b) => a.sort_order - b.sort_order);
 
       for (const item of inCategory) {
+        if (item.on_doordash === false) continue;
         if (excludedItem.test(item.name.trim())) continue;
         const all = sortedOptions(item);
         let options: MenuItemOption[] = all;
         let fromPrice: number;
+        let displayName = item.name.trim();
 
         if (all.length > 0) {
-          if (!isCatering) {
+          if (isCatering) {
+            const large = all.filter((o) => /large|big/i.test(o.name));
+            if (large.length > 0) {
+              options = large.slice(0, 1);
+              const count = options[0].name.match(/\((\d+)\)/)?.[1];
+              displayName = `${displayName.replace(/\s*tray$/i, "")} (Large Tray${count ? `, ${count}` : ""})`;
+            }
+          } else {
             options = all.filter(
               (o) => !bulkOption.test(o.name) && Number(o.price) < maxSinglePortionPrice
             );
@@ -94,7 +107,7 @@ export function buildDeliveryMenu(categories: Category[], items: MenuItem[]): De
           if (!(fromPrice > 0)) continue;
           if (!isCatering && fromPrice >= maxSinglePortionPrice) continue;
         }
-        sectionItems.push({ item, options, fromPrice });
+        sectionItems.push({ item, displayName, options, fromPrice });
       }
 
       return {

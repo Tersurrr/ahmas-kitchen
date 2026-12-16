@@ -6,15 +6,18 @@
 --
 -- What it does:
 --   1. Saves a backup copy of the four menu tables (backup_menu_* tables).
---   2. Creates/uses these categories, in this order:
---        Appetizers, Catering, Fish Meals, Main Dishes, Sides, Soups, Ingredients
---      (Kids Meals is left for later: an empty category would show nothing.)
+--   2. Creates/uses these categories, in this order (Sandrine's order):
+--        Appetizers, Catering, Fish Meals, Kids Menu, Main Dishes, Sides, Soups,
+--        Ingredients
 --   3. Moves every dish into the right category and fixes spelling in dish names
 --      (Jellof → Jollof, Egussi → Egusi, Okro-soup → Okra Soup, …).
 --   4. Splits party trays out of single dishes into their own Catering items, like
 --      "Ndole Tray" with Small / Medium / Large Tray sizes. Prices are NOT changed.
---   5. Deletes the old categories once they are empty.
---   6. Prints the new menu so you can check it.
+--   5. Marks Sandrine's 7 featured meals as Featured (and no others).
+--   6. Adds a "Show on DoorDash" setting (on_doordash) to each dish: off for
+--      Ingredients and for trays that are not on her DoorDash catering list.
+--   7. Deletes the old categories once they are empty.
+--   8. Prints the new menu so you can check it.
 --
 -- It does NOT change prices, photos, descriptions, availability or orders.
 -- Dishes it does not recognise stay where they are and are listed at the end.
@@ -37,6 +40,9 @@ alter table public.backup_menu_items enable row level security;
 alter table public.backup_menu_item_options enable row level security;
 alter table public.backup_menu_images enable row level security;
 
+-- "Show on DoorDash" setting for each dish (the website's admin panel can change it).
+alter table public.menu_items add column if not exists on_doordash boolean not null default true;
+
 -- Dish names are matched on letters and digits only, so "Okro-soup", "okro soup"
 -- and "Okro-soup " all match the key "okrosoup".
 create or replace function pg_temp.key(t text) returns text
@@ -52,7 +58,9 @@ insert into plan (key, new_name, category) values
   ('suyasteaksnails',        'Suya Steak Snails',             'Appetizers'),
   ('plantainchips',          'Plantain Chips',                'Appetizers'),
   ('friedsnails',            'Fried Snails',                  'Appetizers'),
-  ('gizzardsauce',           'Gizzard Sauce',                 'Appetizers'),
+  ('gizzardsauce',           'Spicy Gizzard',                 'Appetizers'),
+  ('spicygizzard',           'Spicy Gizzard',                 'Appetizers'),
+  ('friedporkfriedplantains','Fried Pork & Fried Plantains',  'Appetizers'),
   ('friedchickenwings',      'Fried Chicken Wings',           'Appetizers'),
   -- Main Dishes
   ('pouletdg',               'Poulet DG',                     'Main Dishes'),
@@ -69,11 +77,11 @@ insert into plan (key, new_name, category) values
   ('egussipudding',          'Egusi Pudding',                 'Main Dishes'),
   ('egusipudding',           'Egusi Pudding',                 'Main Dishes'),
   ('irishhotpotpotatoes',    'Irish Potato Hot Pot',          'Main Dishes'),
-  ('friedporkfriedplantains','Fried Pork & Fried Plantains',  'Main Dishes'),
   ('porkplantation',         'Pork & Plantains',              'Main Dishes'),
   ('porkplantains',          'Pork & Plantains',              'Main Dishes'),
   -- Fish Meals
-  ('roastedfish',            'Roasted Fish',                  'Fish Meals'),
+  ('roastedfish',            'Roasted & Grilled Tilapia',     'Fish Meals'),
+  ('roastedgrilledtilapia',  'Roasted & Grilled Tilapia',     'Fish Meals'),
   ('friedtilapia',           'Fried Tilapia',                 'Fish Meals'),
   ('mpufishplantain',        'Mpu Fish & Plantain',           'Fish Meals'),
   -- Soups
@@ -96,10 +104,13 @@ insert into plan (key, new_name, category) values
   ('garri',                  'Garri',                         'Sides'),
   ('bobolo',                 'Bobolo',                        'Sides'),
   ('frenchfries',            'French Fries',                  'Sides'),
-  ('spaghettipastastew',     'Spaghetti Pasta Stew',          'Sides'),
+  -- Kids Menu
+  ('spaghettipastastew',     'Spaghetti Pasta Stew',          'Kids Menu'),
   ('candasauce',             'Canda Sauce',                   'Sides'),
   -- Catering (whole item: sold only by the tray / box)
-  ('meatfriedrice',          'Meat Fried Rice Tray',          'Catering'),
+  ('meatfriedrice',          'Fried Rice with Beef Tray',     'Catering'),
+  ('meatfriedricetray',      'Fried Rice with Beef Tray',     'Catering'),
+  ('friedricewithbeeftray',  'Fried Rice with Beef Tray',     'Catering'),
   ('friedredbeans',          'Fried Red Beans Tray',          'Catering'),
   ('giftbox',                'Party Gift Box',                'Catering'),
   -- Ingredients (keep off DoorDash)
@@ -118,10 +129,25 @@ insert into target_categories values
   ('Appetizers',  'appetizers',  1),
   ('Catering',    'catering',    2),
   ('Fish Meals',  'fish-meals',  3),
-  ('Main Dishes', 'main-dishes', 4),
-  ('Sides',       'sides',       5),
-  ('Soups',       'soups',       6),
-  ('Ingredients', 'ingredients', 7);
+  ('Kids Menu',   'kids-menu',   4),
+  ('Main Dishes', 'main-dishes', 5),
+  ('Sides',       'sides',       6),
+  ('Soups',       'soups',       7),
+  ('Ingredients', 'ingredients', 8);
+
+-- Sandrine's DoorDash catering list, in her order (Large Tray of each).
+create temp table doordash_catering (ord serial, key text primary key) on commit drop;
+insert into doordash_catering (key) values
+  ('friedsnailstray'), ('yellowricetray'), ('friedripeplantainsdodotray'), ('puffpufftray'),
+  ('egusipuddingtray'), ('goatpeppersouptray'), ('friedricewithshrimptray'), ('ndoletray'),
+  ('friedricewithbeeftray'), ('kwacococandasaucetray'), ('pouletdgtray'), ('okrasouptray'),
+  ('erutray'), ('achuyellowsouptray');
+
+-- Sandrine's featured meals.
+create temp table featured (key text primary key) on commit drop;
+insert into featured values
+  ('eru'), ('friedtilapia'), ('ndole'), ('meatfriedrice'), ('shrimpfriedrice'),
+  ('pouletdg'), ('goatpeppersoup');
 
 -- Reuse an existing category with the same name (e.g. "Appetizers", "Catering ",
 -- "Ingredients") so its id stays the same; free up its slug first if another
@@ -225,6 +251,10 @@ join tray_items ti on ti.source_id = t.menu_item_id
 where o.id = t.option_id
   and exists (select 1 from public.menu_items x where x.id = ti.new_id);
 
+-- Her names for the fried-rice trays.
+update public.menu_items set name = 'Fried Rice with Shrimp Tray'
+where pg_temp.key(name) = 'shrimpfriedricetray';
+
 -- 6. Tidy size names -----------------------------------------------------------
 -- Tray sizes: "small tray", "Large  tray", "Large trsy", "Medium (12)" → "Small Tray",
 -- "Large Tray", "Medium Tray (12)".
@@ -272,6 +302,23 @@ set price = sub.min_price
 from (select menu_item_id, min(price) as min_price from public.menu_item_options group by menu_item_id) sub
 where m.id = sub.menu_item_id;
 
+-- Featured: exactly her list (single dishes, not trays).
+update public.menu_items m
+set is_featured = (pg_temp.key(m.name) in (select key from featured)
+                   and c.name <> 'Catering')
+from public.categories c
+where c.id = m.category_id;
+
+-- Show on DoorDash: everything except Ingredients and trays not on her catering list.
+update public.menu_items m
+set on_doordash = case
+      when c.name = 'Ingredients' then false
+      when c.name = 'Catering' then pg_temp.key(m.name) in (select key from doordash_catering)
+      else true
+    end
+from public.categories c
+where c.id = m.category_id;
+
 -- 7. Remove old categories that are now empty ---------------------------------
 delete from public.categories c
 where c.name not in (select name from target_categories)
@@ -282,8 +329,9 @@ update public.menu_items m
 set sort_order = sub.rn
 from (
   select m2.id,
-         row_number() over (partition by m2.category_id order by p.ord nulls last, m2.sort_order, m2.name) as rn
+         row_number() over (partition by m2.category_id order by dc.ord nulls last, p.ord nulls last, m2.sort_order, m2.name) as rn
   from public.menu_items m2
+  left join doordash_catering dc on dc.key = pg_temp.key(m2.name)
   left join (
     select pg_temp.key(regexp_replace(new_name, '\s*Tray$', '')) as name_key, min(ord) as ord
     from plan group by 1
@@ -296,11 +344,13 @@ commit;
 -- 9. Check the result ----------------------------------------------------------
 -- The new menu: category, dish, sizes and prices.
 select c.sort_order, c.name as category, m.name as dish,
+       case when m.is_featured then 'yes' else '' end as featured,
+       case when m.on_doordash then 'yes' else 'no' end as on_doordash,
        coalesce(string_agg(o.name || ' $' || o.price, ', ' order by o.sort_order), '$' || m.price) as sizes
 from public.menu_items m
 left join public.categories c on c.id = m.category_id
 left join public.menu_item_options o on o.menu_item_id = m.id
-group by c.sort_order, c.name, m.sort_order, m.name, m.price
+group by c.sort_order, c.name, m.sort_order, m.name, m.price, m.is_featured, m.on_doordash
 order by c.sort_order nulls last, m.sort_order;
 
 -- Dishes this script did not recognise (left where they were): should be empty.
@@ -324,4 +374,5 @@ order by c.sort_order nulls last, m.sort_order;
 --   from public.backup_menu_items b where m.id = b.id;
 -- insert into public.menu_images select * from public.backup_menu_images;
 -- insert into public.menu_item_options select * from public.backup_menu_item_options;
+-- alter table public.menu_items drop column if exists on_doordash;
 -- commit;

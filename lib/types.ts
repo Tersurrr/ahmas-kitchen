@@ -35,6 +35,18 @@ export type MenuItem = {
   menu_images?: MenuImage[];
   categories?: Category | null;
   menu_item_options?: MenuItemOption[];
+  /** Listed on the DoorDash delivery menu. Missing (older database) means yes. */
+  on_doordash?: boolean;
+  /** Optional sides offered with this dish (filled in by lib/data.ts). */
+  side_choices?: SideChoice[];
+};
+
+export type SideChoice = {
+  menuItemId: string;
+  optionId: string | null;
+  optionName?: string;
+  name: string;
+  price: number;
 };
 
 export type Video = {
