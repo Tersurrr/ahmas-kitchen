@@ -21,7 +21,17 @@ const publicSupabase = supabaseConfigured
     )
   : null;
 
-export async function getCategories(): Promise<Category[]> {
+/**
+ * Sections kept in the admin panel but not shown on the public site (menu, home page,
+ * menu data for DoorDash and search engines): groceries and gift boxes are not meals.
+ */
+const HIDDEN_CATEGORY_PATTERN = /^\s*(ingredients?|gift\s*box(es)?)\s*$/i;
+
+export function isHiddenCategory(name: string) {
+  return HIDDEN_CATEGORY_PATTERN.test(name);
+}
+
+async function getAllCategories(): Promise<Category[]> {
   if (!publicSupabase) return [];
   try {
     const { data, error } = await publicSupabase
@@ -35,6 +45,10 @@ export async function getCategories(): Promise<Category[]> {
   }
 }
 
+export async function getCategories(): Promise<Category[]> {
+  return (await getAllCategories()).filter((category) => !isHiddenCategory(category.name));
+}
+
 export async function getMenuItems(): Promise<MenuItem[]> {
   if (!publicSupabase) return [];
   try {
@@ -46,7 +60,12 @@ export async function getMenuItems(): Promise<MenuItem[]> {
       .order("sort_order", { ascending: true })
       .order("sort_order", { ascending: true, referencedTable: "menu_item_options" });
     if (error || !data) return [];
-    return data as unknown as MenuItem[];
+    const hiddenCategoryIds = new Set(
+      (await getAllCategories()).filter((category) => isHiddenCategory(category.name)).map((category) => category.id)
+    );
+    return (data as unknown as MenuItem[]).filter(
+      (item) => !item.category_id || !hiddenCategoryIds.has(item.category_id)
+    );
   } catch {
     return [];
   }

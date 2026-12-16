@@ -1,5 +1,4 @@
 import Header from "@/components/Header";
-import BottomNav from "@/components/BottomNav";
 import CartDrawer from "@/components/CartDrawer";
 import AddedToCartToast from "@/components/AddedToCartToast";
 import WelcomeNotification from "@/components/WelcomeNotification";
@@ -11,8 +10,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
     <>
       <JsonLd data={siteStructuredData()} />
       <Header />
-      <main className="pt-16 pb-20 md:pb-0 min-h-screen">{children}</main>
-      <BottomNav />
+      <main className="pt-16 min-h-screen">{children}</main>
       <CartDrawer />
       <AddedToCartToast />
       <WelcomeNotification />

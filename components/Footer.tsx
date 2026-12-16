@@ -8,7 +8,7 @@ const PHONE_DISPLAY = process.env.NEXT_PUBLIC_BUSINESS_PHONE || "+1 (857) 261-59
 
 export default function Footer() {
   return (
-    <footer id="contact" className="bg-surface-container-highest pt-16 pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-10 px-4 md:px-gutter">
+    <footer id="contact" className="bg-surface-container-highest pt-16 pb-[calc(2.5rem+env(safe-area-inset-bottom))] px-4 md:px-gutter">
       <div className="max-w-container-max mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
           <div>

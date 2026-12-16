@@ -27,7 +27,7 @@ export default function AddedToCartToast() {
           transition={{ duration: 0.25 }}
           role={lastAdded.error ? "alert" : "status"}
           aria-live="polite"
-          className="pointer-events-none fixed inset-x-3 bottom-20 z-[65] flex justify-center md:bottom-6"
+          className="pointer-events-none fixed inset-x-3 bottom-6 z-[65] flex justify-center"
         >
           <div className={`pointer-events-auto flex max-w-full items-center gap-2 rounded-full py-2 pl-3 pr-2 text-on-primary shadow-modal sm:gap-3 sm:pl-4 ${lastAdded.error ? "bg-red-800" : "bg-primary"}`}>
             {!lastAdded.error && <CheckCircle2 size={18} className="shrink-0 text-secondary" />}
