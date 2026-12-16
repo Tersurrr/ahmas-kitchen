@@ -38,7 +38,7 @@ export default async function HomePage() {
     itemsByCategory.set(item.category_id, categoryItems);
   }
   const compactItems = (categoryItems: typeof items) =>
-    categoryItems.slice(0, 4).map((item) => ({
+    categoryItems.map((item) => ({
       ...item,
       menu_images: item.menu_images?.slice(0, 1),
       categories: undefined,

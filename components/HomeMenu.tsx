@@ -61,7 +61,7 @@ export default function HomeMenu({ sections }: { sections: HomeMenuSection[] }) 
                   <span className="h-px flex-1 bg-secondary/40" />
                 </div>
                 <ul className="divide-y divide-outline-variant/25">
-                  {categoryItems.slice(0, 3).map((item) => (
+                  {categoryItems.map((item) => (
                     <li key={item.id} className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-2 py-3 first:pt-1 last:pb-1 md:gap-2.5">
                       <div className="min-w-0 flex-1">
                         <p className="text-base font-semibold text-primary">{item.name}</p>
