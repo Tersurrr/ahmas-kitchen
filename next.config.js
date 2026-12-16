@@ -1,4 +1,14 @@
 /** @type {import('next').NextConfig} */
+const supabaseUrl = (() => {
+  try {
+    return new URL(process.env.NEXT_PUBLIC_SUPABASE_URL || "");
+  } catch {
+    return null;
+  }
+})();
+const supabaseHostname = supabaseUrl?.hostname || "";
+const supabaseOrigin = supabaseUrl?.origin || "";
+const supabaseWebSocketOrigin = supabaseUrl ? ` wss://${supabaseUrl.host}` : "";
 const publicContentSecurityPolicy = [
   "default-src 'self'",
   "base-uri 'self'",
@@ -8,11 +18,10 @@ const publicContentSecurityPolicy = [
   "script-src 'self' 'unsafe-inline'",
   "style-src 'self' 'unsafe-inline'",
   "style-src-attr 'unsafe-inline'",
-  // Menu photos live on the site; new ones may be shared from Google Drive.
-  "img-src 'self' data: blob: https://lh3.googleusercontent.com https://images.unsplash.com",
-  "media-src 'self' blob: https:",
+  `img-src 'self' data: blob:${supabaseOrigin} https://images.unsplash.com`,
+  `media-src 'self' blob:${supabaseOrigin}`,
   "font-src 'self' data:",
-  "connect-src 'self'",
+  `connect-src 'self'${supabaseOrigin}${supabaseWebSocketOrigin}`,
 ].join("; ");
 
 const nextConfig = {
@@ -25,7 +34,7 @@ const nextConfig = {
   async headers() {
     return [
       {
-        source: "/:dir(images|media)/:path+",
+        source: "/images/:path*",
         headers: [
           { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
         ],
@@ -48,21 +57,19 @@ const nextConfig = {
     // Next.js 16 only permits configured image quality values.
     qualities: [65, 75, 80],
     remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "lh3.googleusercontent.com",
-        pathname: "/d/**",
-      },
+      ...(supabaseHostname
+        ? [{
+            protocol: "https",
+            hostname: supabaseHostname,
+            pathname: "/storage/v1/object/public/**",
+          }]
+        : []),
       {
         protocol: "https",
         hostname: "images.unsplash.com",
       },
     ],
     formats: ["image/avif", "image/webp"],
-  },
-  // The bundled menu/video backups are read from disk at runtime.
-  outputFileTracingIncludes: {
-    "/**": ["./data/**"],
   },
   experimental: {
     optimizePackageImports: ["lucide-react", "framer-motion"],

@@ -35,22 +35,6 @@ export type MenuItem = {
   menu_images?: MenuImage[];
   categories?: Category | null;
   menu_item_options?: MenuItemOption[];
-  /** Listed on the DoorDash delivery menu (sheet column "DoorDash"). */
-  on_doordash?: boolean;
-  /** Customers may add sides to this dish (sheet column "Offer Sides"). */
-  offers_sides?: boolean;
-  /** This item can be added as a side to other dishes (sheet column "Add-on Side"). */
-  is_addon_side?: boolean;
-  side_choices?: SideChoice[];
-};
-
-export type SideChoice = {
-  menuItemId: string;
-  optionId: string | null;
-  optionName?: string;
-  name: string;
-  price: number;
-  on_doordash: boolean;
 };
 
 export type Video = {
@@ -64,6 +48,47 @@ export type Video = {
 };
 
 export type FulfillmentType = "pickup" | "delivery";
+
+export type OrderStatus = "new" | "confirmed" | "completed" | "cancelled";
+
+export type OrderItemRecord = {
+  id: string;
+  order_id: string;
+  menu_item_id: string | null;
+  name: string;
+  quantity: number;
+  unit_price: number;
+  notes: string | null;
+};
+
+export type OrderRecord = {
+  id: string;
+  customer_name: string;
+  phone: string;
+  address: string | null;
+  fulfillment_type: FulfillmentType;
+  preferred_date: string | null;
+  preferred_time: string | null;
+  special_instructions: string | null;
+  total_price: number;
+  status: OrderStatus;
+  created_at: string;
+  order_items?: OrderItemRecord[];
+};
+
+export type Settings = {
+  id: number;
+  business_name: string;
+  logo_url: string | null;
+  whatsapp_number: string;
+  email: string;
+  theme_primary: string;
+  theme_secondary: string;
+  pickup_hours: string | null;
+  delivery_hours: string | null;
+  facebook_url: string | null;
+  instagram_url: string | null;
+};
 
 export type CartItem = {
   menuItemId: string;

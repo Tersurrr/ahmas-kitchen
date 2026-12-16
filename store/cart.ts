@@ -3,7 +3,7 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import type { CartItem } from "@/lib/types";
-import { MAX_ITEM_QUANTITY, MAX_ORDER_LINES } from "@/lib/cart-limits";
+import { MAX_ITEM_QUANTITY, MAX_ORDER_LINES } from "@/lib/order-validation";
 
 /** Cart lines are identified by product + selected option, so two options of the same product stay separate. */
 function lineKey(menuItemId: string, optionId: string | null, specialInstructions?: string) {

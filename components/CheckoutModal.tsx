@@ -5,15 +5,16 @@ import { useState } from "react";
 import { X } from "lucide-react";
 import { useCart } from "@/store/cart";
 import { formatCurrency, getWhatsAppOrderUrl } from "@/lib/whatsapp";
-import type { FulfillmentType } from "@/lib/types";
+import type { CartItem, FulfillmentType } from "@/lib/types";
 
-/** A short reference so the customer and the kitchen can talk about the same order. */
-function orderReference() {
-  const now = new Date();
-  const date = `${String(now.getMonth() + 1).padStart(2, "0")}${String(now.getDate()).padStart(2, "0")}`;
-  const random = Math.random().toString(36).slice(2, 6).toUpperCase();
-  return `AK-${date}-${random}`;
-}
+type OrderResponse = {
+  order?: {
+    id: string;
+    total: number;
+    items: CartItem[];
+  };
+  error?: string;
+};
 
 export default function CheckoutModal({
   open,
@@ -36,7 +37,7 @@ export default function CheckoutModal({
     items.length > 0 &&
     !submitting;
 
-  function handlePlaceOrder() {
+  async function handlePlaceOrder() {
     if (!canSubmit) return;
     if (
       name.trim().length > 100 ||
@@ -57,12 +58,45 @@ export default function CheckoutModal({
       fulfillment,
       instructions,
     };
-    // Orders go straight to the kitchen's WhatsApp, where the owner confirms them.
-    const url = getWhatsAppOrderUrl(details, items, orderReference());
-    clear();
-    onClose();
-    setSubmitting(false);
-    window.location.assign(url);
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 15_000);
+
+    try {
+      const response = await fetch("/api/orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...details,
+          items: items.map((item) => ({
+            menuItemId: item.menuItemId,
+            optionId: item.optionId,
+            quantity: item.quantity,
+            notes: item.specialInstructions || null,
+          })),
+        }),
+        signal: controller.signal,
+      });
+      const result = (await response.json().catch(() => ({}))) as OrderResponse;
+
+      if (!response.ok || !result.order) {
+        setError(result.error || "We couldn't confirm the order. Please try again.");
+        return;
+      }
+
+      const url = getWhatsAppOrderUrl(details, result.order.items, result.order.id);
+      clear();
+      onClose();
+      window.location.assign(url);
+    } catch (requestError) {
+      setError(
+        requestError instanceof DOMException && requestError.name === "AbortError"
+          ? "The order request timed out. Please check your connection and try again."
+          : "We couldn't confirm the order. Please check your connection and try again."
+      );
+    } finally {
+      window.clearTimeout(timeout);
+      setSubmitting(false);
+    }
   }
 
   return (

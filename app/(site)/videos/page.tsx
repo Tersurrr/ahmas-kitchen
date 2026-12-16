@@ -19,9 +19,6 @@ export const metadata: Metadata = createPageMetadata({
   path: "/videos",
 });
 
-// Videos come from the Google Sheet; check for changes once a minute.
-export const revalidate = 60;
-
 export default async function VideosPage() {
   const allVideos = await getVideos();
   const videos = allVideos.filter((v) => v.video_url);
