@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import { Menu, X, ShoppingBag } from "lucide-react";
 import { useCart } from "@/store/cart";
 
@@ -17,6 +18,10 @@ export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const totalCount = useCart((s) => s.totalCount());
   const openCart = useCart((s) => s.openCart);
+  const pathname = usePathname();
+
+  // The menu page is a plain menu list (the link given to DoorDash): no top bar there.
+  if (pathname === "/menu") return null;
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 pointer-events-auto shadow-sm bg-surface/95 backdrop-blur">
