@@ -5,7 +5,7 @@ import { useState } from "react";
 import { ImageIcon, Plus } from "lucide-react";
 import type { MenuItem } from "@/lib/types";
 import { formatCurrency } from "@/lib/whatsapp";
-import { getDefaultOption, getDisplayPrice, requiresOptionSelection, sortedOptions } from "@/lib/menu-options";
+import { getDefaultOption, getDisplayPrice, requiresOptionSelection } from "@/lib/menu-options";
 import { useCart } from "@/store/cart";
 import FoodModal from "./FoodModal";
 
@@ -15,7 +15,6 @@ export default function MenuCard({ item }: { item: MenuItem }) {
   const addItem = useCart((s) => s.addItem);
   const image = item.menu_images?.[0]?.url;
   const displayPrice = getDisplayPrice(item);
-  const options = sortedOptions(item);
 
   function openModal() {
     setModalOpen(true);
@@ -92,16 +91,6 @@ export default function MenuCard({ item }: { item: MenuItem }) {
           </div>
           {item.description && (
             <p className="text-sm text-on-surface-variant mt-1 line-clamp-2">{item.description}</p>
-          )}
-          {options.length > 1 && (
-            <ul className="mt-2 space-y-0.5 text-xs text-on-surface-variant" aria-label={`${item.name} sizes and prices`}>
-              {options.map((option) => (
-                <li key={option.id} className="flex justify-between gap-2">
-                  <span>{option.name}</span>
-                  <span className="font-medium">{formatCurrency(option.price)}</span>
-                </li>
-              ))}
-            </ul>
           )}
           <div className="flex items-center justify-between mt-4">
             <span className="font-semibold text-primary">{formatCurrency(displayPrice)}</span>

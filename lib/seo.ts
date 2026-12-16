@@ -1,9 +1,17 @@
 import type { Metadata } from "next";
-import type { Category, MenuItem, PublicSiteInfo } from "@/lib/types";
+import type { Category, MenuItem, Video } from "@/lib/types";
 import { siteConfig } from "@/lib/site-config";
 
 const socialImagePath = "/images/amahs-kitchen-social-food.jpg";
-const cuisineTypes = ["African", "Cameroonian", "West African"];
+const cuisineTypes = ["African"];
+const serviceDays = [
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+  "Sunday",
+];
 
 type PageMetadataInput = {
   title: string;
@@ -93,7 +101,7 @@ export function createPageMetadata({
   };
 }
 
-export function siteStructuredData(info?: PublicSiteInfo) {
+export function siteStructuredData() {
   const logoUrl = absoluteUrl("/images/amahs-kitchen-logo.webp");
   const socialImageUrl = absoluteUrl(socialImagePath);
   const sameAs = [
@@ -102,15 +110,6 @@ export function siteStructuredData(info?: PublicSiteInfo) {
     siteConfig.tiktokUrl,
   ].filter(Boolean);
   const address = postalAddress();
-  const orderEntryPoints = [
-    absoluteUrl("/menu"),
-    ...(info?.doordashUrl ? [info.doordashUrl] : []),
-    ...(info?.uberEatsUrl ? [info.uberEatsUrl] : []),
-  ];
-  const hoursText = [
-    info?.pickupHours ? `Pickup: ${info.pickupHours}` : "",
-    info?.deliveryHours ? `Delivery: ${info.deliveryHours}` : "",
-  ].filter(Boolean);
 
   return {
     "@context": "https://schema.org",
@@ -182,32 +181,35 @@ export function siteStructuredData(info?: PublicSiteInfo) {
         slogan: "Authentic African Cuisine, Freshly Prepared",
         knowsAbout: [
           "African cuisine",
-          "Cameroonian cuisine",
           "African catering",
           "African food pickup",
           "African food delivery",
         ],
-        ...(hoursText.length ? { description: `${siteConfig.description} ${hoursText.join(". ")}.` } : {}),
         areaServed: {
           "@type": "AdministrativeArea",
           name: "Massachusetts",
+        },
+        openingHours: "Tu-Su 11:00-19:00",
+        openingHoursSpecification: {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: serviceDays,
+          opens: "11:00",
+          closes: "19:00",
         },
         menu: absoluteUrl("/menu"),
         hasMenu: {
           "@id": `${absoluteUrl("/menu")}#menu`,
         },
-        acceptsReservations: false,
         potentialAction: {
           "@type": "OrderAction",
-          target: orderEntryPoints.map((url) => ({
+          target: {
             "@type": "EntryPoint",
-            urlTemplate: url,
-            inLanguage: "en-US",
+            urlTemplate: absoluteUrl("/menu"),
             actionPlatform: [
               "https://schema.org/DesktopWebPlatform",
               "https://schema.org/MobileWebPlatform",
             ],
-          })),
+          },
           deliveryMethod: [
             "https://purl.org/goodrelations/v1#DeliveryModePickUp",
             "https://purl.org/goodrelations/v1#DeliveryModeOwnFleet",
@@ -392,6 +394,39 @@ export function menuStructuredData(categories: Category[], items: MenuItem[]) {
         category: category.name,
         offers: offersForMenuItem(item),
       })),
+    })),
+  };
+}
+
+export function videosStructuredData(videos: Video[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "@id": `${absoluteUrl("/videos")}#video-list`,
+    name: `${siteConfig.name} Kitchen Videos`,
+    itemListOrder: "https://schema.org/ItemListOrderAscending",
+    numberOfItems: videos.length,
+    itemListElement: videos.map((video, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      item: {
+        "@type": "VideoObject",
+        "@id": `${absoluteUrl("/videos")}#video-${video.id}`,
+        name: video.title,
+        description:
+          video.description ||
+          `${siteConfig.name} African food preparation and cooking video.`,
+        contentUrl: video.video_url,
+        uploadDate: new Date(video.created_at).toISOString(),
+        ...(video.thumbnail_url
+          ? { thumbnailUrl: [absoluteUrl(video.thumbnail_url)] }
+          : {}),
+        publisher: {
+          "@id": `${siteConfig.url}/#organization`,
+        },
+        inLanguage: "en-US",
+        isFamilyFriendly: true,
+      },
     })),
   };
 }

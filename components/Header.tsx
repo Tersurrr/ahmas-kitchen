@@ -8,7 +8,7 @@ import { useCart } from "@/store/cart";
 const links = [
   { href: "/", label: "Home" },
   { href: "/menu", label: "Menu" },
-  { href: "/menu#category-catering", label: "Catering" },
+  { href: "/videos", label: "Videos" },
   { href: "/#about", label: "About" },
   { href: "/#contact", label: "Contact" },
 ];
@@ -52,7 +52,7 @@ export default function Header() {
             prefetch={true}
             className="hidden md:inline-flex items-center px-5 py-2.5 rounded bg-primary text-on-primary text-sm font-semibold hover:bg-primary-dark transition-colors"
           >
-            Order Online
+            Order Now
           </Link>
           <button
             type="button"

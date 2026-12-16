@@ -2,26 +2,20 @@ import Header from "@/components/Header";
 import BottomNav from "@/components/BottomNav";
 import CartDrawer from "@/components/CartDrawer";
 import AddedToCartToast from "@/components/AddedToCartToast";
-import Footer from "@/components/Footer";
+import WelcomeNotification from "@/components/WelcomeNotification";
 import JsonLd from "@/components/JsonLd";
-import { getSiteInfo } from "@/lib/data";
 import { siteStructuredData } from "@/lib/seo";
 
-// Hours and store links come from Admin → Settings; refresh them once a minute.
-export const revalidate = 60;
-
-export default async function SiteLayout({ children }: { children: React.ReactNode }) {
-  const info = await getSiteInfo();
-
+export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <JsonLd data={siteStructuredData(info)} />
+      <JsonLd data={siteStructuredData()} />
       <Header />
-      <main className="pt-16 min-h-screen">{children}</main>
-      <Footer info={info} />
+      <main className="pt-16 pb-20 md:pb-0 min-h-screen">{children}</main>
       <BottomNav />
       <CartDrawer />
       <AddedToCartToast />
+      <WelcomeNotification />
     </>
   );
 }
