@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import JsonLd from "@/components/JsonLd";
-import MenuAddButton from "@/components/MenuAddButton";
 import { getCategories, getMenuItems } from "@/lib/data";
 import { sortedOptions } from "@/lib/menu-options";
 import { siteConfig } from "@/lib/site-config";
@@ -47,8 +46,7 @@ export default async function MenuPage() {
       items: otherItems,
     });
   }
-  const itemCount = sections.reduce((count, section) => count + section.items.length, 0);
-
+  
   return (
     <>
       <JsonLd
@@ -67,17 +65,7 @@ export default async function MenuPage() {
       <JsonLd data={menuStructuredData(categories, items)} />
       <div className="cabinet-content">
         <div className="max-w-3xl mx-auto px-4 py-10">
-          <header className="mb-8">
-            <p className="text-sm font-bold tracking-widest uppercase text-secondary">Full Menu</p>
-            <h1 className="font-display text-3xl md:text-4xl font-bold text-primary mt-2">{siteConfig.name}</h1>
-            <p className="text-on-surface-variant mt-3">
-              Authentic African home-style cooking. Every dish is cooked fresh to order. Tap + to
-              add a dish to your cart.
-            </p>
-            <p className="text-sm text-on-surface-variant mt-2">
-              {siteConfig.phone} · {itemCount} dishes
-            </p>
-          </header>
+          <h1 className="sr-only">{siteConfig.name} Menu</h1>
 
           {sections.length === 0 ? (
             <p className="text-on-surface-variant text-center py-16">
@@ -86,9 +74,11 @@ export default async function MenuPage() {
           ) : (
             sections.map(({ category, items: sectionItems }) => (
               <section key={category.id} id={`category-${category.slug}`} className="mb-10 scroll-mt-24">
-                <h2 className="font-display text-2xl font-bold text-primary border-b border-outline-variant pb-2 mb-2">
-                  {category.name.trim()}
-                </h2>
+                {category.id !== "other-menu-items" && (
+                  <h2 className="font-display text-2xl font-bold text-primary border-b border-outline-variant pb-2 mb-2">
+                    {category.name.trim()}
+                  </h2>
+                )}
                 <ul className="divide-y divide-outline-variant">
                   {sectionItems.map((item) => {
                     const image = item.menu_images?.[0]?.url;
@@ -126,14 +116,11 @@ export default async function MenuPage() {
                             </ul>
                           )}
                         </div>
-                        <div className="flex shrink-0 flex-col items-end gap-2">
-                          {image && (
-                            <div className="relative w-24 h-24 rounded-lg overflow-hidden bg-surface-container-high">
-                              <Image src={image} alt={item.name.trim()} fill sizes="96px" quality={65} className="object-cover" />
-                            </div>
-                          )}
-                          <MenuAddButton item={item} />
-                        </div>
+                        {image && (
+                          <div className="relative w-24 h-24 shrink-0 rounded-lg overflow-hidden bg-surface-container-high">
+                            <Image src={image} alt={item.name.trim()} fill sizes="96px" quality={65} className="object-cover" />
+                          </div>
+                        )}
                       </li>
                     );
                   })}

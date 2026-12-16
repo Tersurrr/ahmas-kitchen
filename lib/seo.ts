@@ -333,6 +333,20 @@ function offersForMenuItem(item: MenuItem) {
   };
 }
 
+function menuItemData(item: MenuItem, categoryName?: string) {
+  return {
+    "@type": "MenuItem",
+    "@id": `${absoluteUrl("/menu")}#menu-item-${item.id}`,
+    name: item.name.trim(),
+    ...(item.description ? { description: item.description.trim() } : {}),
+    ...(item.menu_images?.[0]?.url
+      ? { image: absoluteUrl(item.menu_images[0].url) }
+      : {}),
+    ...(categoryName ? { category: categoryName } : {}),
+    offers: offersForMenuItem(item),
+  };
+}
+
 export function menuStructuredData(categories: Category[], items: MenuItem[]) {
   const itemsByCategory = new Map<string, MenuItem[]>();
   for (const item of items) {
@@ -352,17 +366,6 @@ export function menuStructuredData(categories: Category[], items: MenuItem[]) {
   );
   const uncategorizedItems = items.filter((item) => !categorizedIds.has(item.id));
 
-  if (uncategorizedItems.length) {
-    sections.push({
-      category: {
-        id: "other-menu-items",
-        name: "More from the Menu",
-        slug: "more",
-        sort_order: Number.MAX_SAFE_INTEGER,
-      },
-      items: uncategorizedItems,
-    });
-  }
 
   return {
     "@context": "https://schema.org",
@@ -382,19 +385,13 @@ export function menuStructuredData(categories: Category[], items: MenuItem[]) {
     hasMenuSection: sections.map(({ category, items: sectionItems }) => ({
       "@type": "MenuSection",
       "@id": `${absoluteUrl("/menu")}#category-${category.slug}`,
-      name: category.name,
-      hasMenuItem: sectionItems.map((item) => ({
-        "@type": "MenuItem",
-        "@id": `${absoluteUrl("/menu")}#menu-item-${item.id}`,
-        name: item.name,
-        ...(item.description ? { description: item.description } : {}),
-        ...(item.menu_images?.[0]?.url
-          ? { image: absoluteUrl(item.menu_images[0].url) }
-          : {}),
-        category: category.name,
-        offers: offersForMenuItem(item),
-      })),
+      name: category.name.trim(),
+      hasMenuItem: sectionItems.map((item) => menuItemData(item, category.name.trim())),
     })),
+    // Dishes not in a category are listed on the menu itself, with no made-up section name.
+    ...(uncategorizedItems.length
+      ? { hasMenuItem: uncategorizedItems.map((item) => menuItemData(item)) }
+      : {}),
   };
 }
 
