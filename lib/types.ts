@@ -49,16 +49,6 @@ export type SideChoice = {
   price: number;
 };
 
-export type Video = {
-  id: string;
-  title: string;
-  description: string | null;
-  video_url: string;
-  thumbnail_url: string | null;
-  sort_order: number;
-  created_at: string;
-};
-
 export type FulfillmentType = "pickup" | "delivery";
 
 export type OrderStatus = "new" | "confirmed" | "completed" | "cancelled";
@@ -100,6 +90,18 @@ export type Settings = {
   delivery_hours: string | null;
   facebook_url: string | null;
   instagram_url: string | null;
+  /** Link to the DoorDash store; empty until the store is live. */
+  doordash_url?: string | null;
+  /** Link to the Uber Eats store; empty until the store is live. */
+  uber_eats_url?: string | null;
+};
+
+/** What the public site shows from Admin → Settings. */
+export type PublicSiteInfo = {
+  pickupHours: string | null;
+  deliveryHours: string | null;
+  doordashUrl: string | null;
+  uberEatsUrl: string | null;
 };
 
 export type CartItem = {

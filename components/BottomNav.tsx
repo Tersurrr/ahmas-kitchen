@@ -2,14 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, BookOpen, Clapperboard, ChefHat } from "lucide-react";
+import { Home, BookOpen, PartyPopper, Phone } from "lucide-react";
 import clsx from "clsx";
 
 const items = [
   { href: "/", label: "Home", icon: Home },
   { href: "/menu", label: "Menu", icon: BookOpen },
-  { href: "/videos", label: "Videos", icon: Clapperboard },
-  { href: "/#about", label: "About", icon: ChefHat },
+  { href: "/menu#category-catering", label: "Catering", icon: PartyPopper },
+  { href: "#contact", label: "Contact", icon: Phone },
 ];
 
 export default function BottomNav() {
@@ -21,7 +21,7 @@ export default function BottomNav() {
     <nav className="md:hidden fixed inset-x-0 bottom-0 z-40 border-t border-outline-variant/10 bg-surface shadow-[0_-4px_12px_rgba(0,0,0,0.06)]">
       <div className="flex justify-around items-center h-16 px-2">
         {items.map(({ href, label, icon: Icon }) => {
-          const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
+          const active = href === "/" ? pathname === "/" : href === "/menu" && pathname.startsWith("/menu");
           return (
             <Link
               key={href}

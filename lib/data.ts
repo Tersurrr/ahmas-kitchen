@@ -1,10 +1,10 @@
 import { createClient } from "@supabase/supabase-js";
-import type { Category, MenuItem, Video } from "@/lib/types";
+import type { Category, MenuItem, PublicSiteInfo } from "@/lib/types";
 
 const supabaseConfigured =
   !!process.env.NEXT_PUBLIC_SUPABASE_URL && !!process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
-// Public menu and video reads do not need a user session. Keeping this client
+// Public menu and settings reads do not need a user session. Keeping this client
 // cookie-free prevents a stale admin session from triggering an auth refresh
 // and hiding otherwise public Supabase content.
 const publicSupabase = supabaseConfigured
@@ -93,16 +93,45 @@ export async function getFeaturedMenuItems(): Promise<MenuItem[]> {
   return featured.length > 0 ? featured : items.slice(0, 8);
 }
 
-export async function getVideos(): Promise<Video[]> {
-  if (!publicSupabase) return [];
+function cleanText(value: unknown) {
+  return typeof value === "string" ? value.trim() : "";
+}
+
+/** Only real https links to the named store's own site are shown on the public site. */
+export function safeStoreUrl(value: unknown, allowedHosts: string[]) {
+  const text = cleanText(value);
+  if (!text) return null;
   try {
-    const { data, error } = await publicSupabase
-      .from("videos")
-      .select("id, title, description, video_url, thumbnail_url, sort_order, created_at")
-      .order("sort_order", { ascending: true });
-    if (error || !data) return [];
-    return data as Video[];
+    const url = new URL(text);
+    const host = url.hostname.toLowerCase();
+    if (url.protocol !== "https:") return null;
+    return allowedHosts.some((allowed) => host === allowed || host.endsWith(`.${allowed}`))
+      ? url.toString()
+      : null;
   } catch {
-    return [];
+    return null;
+  }
+}
+
+/** Hours and ordering links the owner edits in Admin → Settings. */
+export async function getSiteInfo(): Promise<PublicSiteInfo> {
+  const empty: PublicSiteInfo = {
+    pickupHours: null,
+    deliveryHours: null,
+    doordashUrl: null,
+    uberEatsUrl: null,
+  };
+  if (!publicSupabase) return empty;
+  try {
+    const { data, error } = await publicSupabase.from("settings").select("*").eq("id", 1).maybeSingle();
+    if (error || !data) return empty;
+    return {
+      pickupHours: cleanText(data.pickup_hours) || null,
+      deliveryHours: cleanText(data.delivery_hours) || null,
+      doordashUrl: safeStoreUrl(data.doordash_url, ["doordash.com"]),
+      uberEatsUrl: safeStoreUrl(data.uber_eats_url, ["ubereats.com", "uber.com"]),
+    };
+  } catch {
+    return empty;
   }
 }

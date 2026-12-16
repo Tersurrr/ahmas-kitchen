@@ -31,6 +31,12 @@ const nextConfig = {
   },
   // CI and diagnostics can isolate their build cache without affecting production defaults.
   distDir: process.env.NEXT_DIST_DIR || ".next",
+  async redirects() {
+    return [
+      { source: "/videos", destination: "/menu", permanent: true },
+      { source: "/admin/videos", destination: "/admin", permanent: false },
+    ];
+  },
   async headers() {
     return [
       {

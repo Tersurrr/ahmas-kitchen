@@ -21,7 +21,7 @@ export const siteConfig = {
   alternateName: "Amah's Kitchen",
   url: siteUrlFromEnvironment(),
   description:
-    "Amahs Kitchen is a Massachusetts African food business offering freshly prepared meals, pickup, delivery, catering, and easy online ordering.",
+    "Amahs Kitchen cooks authentic Cameroonian and West African food in Massachusetts: everyday meals, soups and party trays for pickup, delivery, catering and online ordering.",
   ownerName: clean(process.env.NEXT_PUBLIC_BUSINESS_OWNER),
   email: clean(process.env.NEXT_PUBLIC_BUSINESS_EMAIL) || "sandrineamah25@gmail.com",
   phone: clean(process.env.NEXT_PUBLIC_BUSINESS_PHONE) || "+1 (857) 261-5923",
@@ -38,56 +38,3 @@ export const siteConfig = {
     addressCountry: clean(process.env.NEXT_PUBLIC_BUSINESS_COUNTRY) || "US",
   },
 } as const;
-
-export function restaurantJsonLd() {
-  const { address, ownerName, facebookUrl, instagramUrl, tiktokUrl, ...business } = siteConfig;
-  const sameAs = [facebookUrl, instagramUrl, tiktokUrl].filter(Boolean);
-
-  return {
-    "@context": "https://schema.org",
-    "@type": "Restaurant",
-    "@id": `${business.url}/#restaurant`,
-    name: business.name,
-    alternateName: business.alternateName,
-    description: business.description,
-    url: business.url,
-    logo: `${business.url}/images/amahs-kitchen-logo.webp`,
-    image: `${business.url}/images/amahs-kitchen-social-food.jpg`,
-    telephone: business.phone,
-    email: business.email,
-    menu: `${business.url}/menu`,
-    priceRange: business.priceRange,
-    currenciesAccepted: "USD",
-    servesCuisine: "African",
-    address: {
-      "@type": "PostalAddress",
-      ...address,
-    },
-    areaServed: {
-      "@type": "State",
-      name: "Massachusetts",
-    },
-    openingHoursSpecification: {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: [
-        "https://schema.org/Tuesday",
-        "https://schema.org/Wednesday",
-        "https://schema.org/Thursday",
-        "https://schema.org/Friday",
-        "https://schema.org/Saturday",
-        "https://schema.org/Sunday",
-      ],
-      opens: "11:00",
-      closes: "19:00",
-    },
-    ...(ownerName
-      ? {
-          founder: {
-            "@type": "Person",
-            name: ownerName,
-          },
-        }
-      : {}),
-    ...(sameAs.length ? { sameAs } : {}),
-  };
-}

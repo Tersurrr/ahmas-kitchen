@@ -40,7 +40,7 @@ export default function HomeMenu({ sections }: { sections: HomeMenuSection[] }) 
       <div className={`flex items-end justify-between gap-4 ${hasItems ? "mb-10" : ""}`}>
         <div>
           <span className="text-sm font-bold tracking-widest uppercase text-secondary">Order with ease</span>
-          <h2 className="mt-2 font-display text-3xl font-bold text-primary md:text-4xl">Menu</h2>
+          <h2 className="mt-2 font-display text-3xl font-bold text-primary md:text-4xl">Menu by category</h2>
           <p className="mt-2 text-sm text-on-surface-variant">Choose a meal and add it to your cart in one tap.</p>
         </div>
         <Link
