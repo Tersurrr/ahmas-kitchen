@@ -10,8 +10,9 @@ import {
   webPageStructuredData,
 } from "@/lib/seo";
 
-// Revalidate periodically instead of fetching from Supabase on every request.
-export const revalidate = 60;
+// Always render the current menu: DoorDash and reviewers read this page, so it
+// must never serve an older saved copy after a change in the admin panel.
+export const dynamic = "force-dynamic";
 
 const title = "African Food Menu: Pickup & Delivery";
 const description =

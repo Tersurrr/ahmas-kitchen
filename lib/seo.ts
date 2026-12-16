@@ -299,8 +299,11 @@ function offersForMenuItem(item: MenuItem) {
     : [Number(item.price)];
 
   if (prices.length === 1) {
+    // Name the serving size (e.g. "Bowl", "Plate") so the price is not read as a tray price.
+    const size = options[0]?.name?.trim();
     return {
       "@type": "Offer",
+      ...(size ? { name: `${item.name.trim()} - ${size}` } : {}),
       price: prices[0].toFixed(2),
       priceCurrency: "USD",
       availability: item.is_available
@@ -320,7 +323,7 @@ function offersForMenuItem(item: MenuItem) {
     priceCurrency: "USD",
     offers: options.map((option) => ({
       "@type": "Offer",
-      name: `${item.name} - ${option.name}`,
+      name: `${item.name.trim()} - ${option.name.trim()}`,
       price: Number(option.price).toFixed(2),
       priceCurrency: "USD",
       availability: item.is_available
