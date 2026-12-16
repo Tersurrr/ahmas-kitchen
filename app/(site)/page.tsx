@@ -2,19 +2,20 @@ import type { Metadata } from "next";
 import Hero from "@/components/Hero";
 import BusinessOverview from "@/components/BusinessOverview";
 import HomeMenu from "@/components/HomeMenu";
-import FeaturedMenu from "@/components/FeaturedMenu";
+import VideosPreview from "@/components/VideosPreview";
 import AboutSection from "@/components/AboutSection";
+import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
-import { getCategories, getMenuItems, getSiteInfo } from "@/lib/data";
+import { getCategories, getMenuItems, getVideos } from "@/lib/data";
 import { createPageMetadata, webPageStructuredData } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
 
-// Menu, category and settings data changes rarely; revalidate once a minute instead of
+// Menu/category/video data changes rarely; revalidate once a minute instead of
 // hitting Supabase on every request (this route reads cookies via the
 // Supabase server client, which otherwise forces fully dynamic rendering).
 export const revalidate = 60;
 
-const title = "Amahs Kitchen | Cameroonian & African Food in Massachusetts";
+const title = "Amahs Kitchen | Authentic African Restaurant in Massachusetts";
 const description = siteConfig.ownerName
   ? `${siteConfig.description} Founded and operated by ${siteConfig.ownerName}.`
   : siteConfig.description;
@@ -27,11 +28,8 @@ export const metadata: Metadata = createPageMetadata({
 });
 
 export default async function HomePage() {
-  const [categories, items, info] = await Promise.all([getCategories(), getMenuItems(), getSiteInfo()]);
-  const featured = items
-    .filter((item) => item.is_featured)
-    .slice(0, 8)
-    .map((item) => ({ ...item, menu_images: item.menu_images?.slice(0, 1), categories: undefined }));
+  const [categories, items, allVideos] = await Promise.all([getCategories(), getMenuItems(), getVideos()]);
+  const videos = allVideos.filter((v) => v.video_url);
   const itemsByCategory = new Map<string, typeof items>();
   for (const item of items) {
     if (!item.category_id) continue;
@@ -72,12 +70,13 @@ export default async function HomePage() {
           breadcrumbs: [{ name: "Home", path: "/" }],
         })}
       />
-      <Hero info={info} />
-      <BusinessOverview info={info} />
+      <Hero />
+      <BusinessOverview />
       <div className="cabinet-content">
-        <FeaturedMenu items={featured} />
         <HomeMenu sections={homeSections} />
+        <VideosPreview videos={videos.slice(0, 3)} />
         <AboutSection />
+        <Footer />
       </div>
     </>
   );

@@ -24,7 +24,6 @@ type FormState = {
   category_id: string;
   is_featured: boolean;
   is_available: boolean;
-  on_doordash: boolean;
   images: string[]; // existing image URLs
   options: OptionFormRow[];
 };
@@ -37,7 +36,6 @@ const emptyForm: FormState = {
   category_id: "",
   is_featured: false,
   is_available: true,
-  on_doordash: true,
   images: [],
   options: [],
 };
@@ -53,8 +51,6 @@ export default function AdminMenuPage() {
   const [error, setError] = useState("");
 
   const supabase = useMemo(() => createClient(), []);
-  // The "Show on DoorDash" setting exists once supabase/scripts/2026-12-reorganize-menu.sql has run.
-  const hasDoorDashSetting = items.some((item) => "on_doordash" in item);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -91,7 +87,6 @@ export default function AdminMenuPage() {
       category_id: item.category_id || "",
       is_featured: item.is_featured,
       is_available: item.is_available,
-      on_doordash: item.on_doordash !== false,
       images: item.menu_images?.map((i) => i.url) || [],
       options: (item.menu_item_options || [])
         .slice()
@@ -222,7 +217,6 @@ export default function AdminMenuPage() {
         category_id: form.category_id || null,
         is_featured: form.is_featured,
         is_available: form.is_available,
-        ...(hasDoorDashSetting ? { on_doordash: form.on_doordash } : {}),
       };
 
       let itemId = form.id;
@@ -450,16 +444,6 @@ export default function AdminMenuPage() {
                   />
                   Available
                 </label>
-                {hasDoorDashSetting && (
-                  <label className="flex items-center gap-2 text-sm">
-                    <input
-                      type="checkbox"
-                      checked={form.on_doordash}
-                      onChange={(e) => setForm({ ...form, on_doordash: e.target.checked })}
-                    />
-                    Show on DoorDash
-                  </label>
-                )}
               </div>
 
               <div>

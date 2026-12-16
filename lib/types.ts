@@ -35,18 +35,16 @@ export type MenuItem = {
   menu_images?: MenuImage[];
   categories?: Category | null;
   menu_item_options?: MenuItemOption[];
-  /** Listed on the DoorDash delivery menu. Missing (older database) means yes. */
-  on_doordash?: boolean;
-  /** Optional sides offered with this dish (filled in by lib/data.ts). */
-  side_choices?: SideChoice[];
 };
 
-export type SideChoice = {
-  menuItemId: string;
-  optionId: string | null;
-  optionName?: string;
-  name: string;
-  price: number;
+export type Video = {
+  id: string;
+  title: string;
+  description: string | null;
+  video_url: string;
+  thumbnail_url: string | null;
+  sort_order: number;
+  created_at: string;
 };
 
 export type FulfillmentType = "pickup" | "delivery";
@@ -90,18 +88,6 @@ export type Settings = {
   delivery_hours: string | null;
   facebook_url: string | null;
   instagram_url: string | null;
-  /** Link to the DoorDash store; empty until the store is live. */
-  doordash_url?: string | null;
-  /** Link to the Uber Eats store; empty until the store is live. */
-  uber_eats_url?: string | null;
-};
-
-/** What the public site shows from Admin → Settings. */
-export type PublicSiteInfo = {
-  pickupHours: string | null;
-  deliveryHours: string | null;
-  doordashUrl: string | null;
-  uberEatsUrl: string | null;
 };
 
 export type CartItem = {
