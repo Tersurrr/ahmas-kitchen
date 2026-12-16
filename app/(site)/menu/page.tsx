@@ -63,6 +63,7 @@ export default async function MenuPage() {
         })}
       />
       <JsonLd data={menuStructuredData(categories, items)} />
+      <div className="-mt-16">
       <div className="cabinet-content">
         <div className="max-w-3xl mx-auto px-4 py-10">
           <h1 className="sr-only">{siteConfig.name} Menu</h1>
@@ -129,6 +130,7 @@ export default async function MenuPage() {
             ))
           )}
         </div>
+      </div>
       </div>
     </>
   );
