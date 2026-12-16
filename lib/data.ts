@@ -23,9 +23,10 @@ const publicSupabase = supabaseConfigured
 
 /**
  * Sections kept in the admin panel but not shown on the public site (menu, home page,
- * menu data for DoorDash and search engines): groceries and gift boxes are not meals.
+ * menu data for DoorDash and search engines): groceries and gift boxes are not meals,
+ * and "Not on menu" holds dishes taken off the menu for now.
  */
-const HIDDEN_CATEGORY_PATTERN = /^\s*(ingredients?|gift\s*box(es)?)\s*$/i;
+const HIDDEN_CATEGORY_PATTERN = /^\s*(ingredients?|gift\s*box(es)?|not\s*on\s*(the\s*)?menu)\s*$/i;
 
 export function isHiddenCategory(name: string) {
   return HIDDEN_CATEGORY_PATTERN.test(name);
