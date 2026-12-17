@@ -100,8 +100,8 @@ export default function Footer() {
             <h2 className="text-xs font-bold tracking-widest uppercase text-primary mb-5">
               Hours
             </h2>
-            <p className="text-sm text-on-surface-variant mb-2">Pickup: Tue–Sun, 11am – 7pm</p>
-            <p className="text-sm text-on-surface-variant">Delivery: Tue–Sun, 12pm – 6pm</p>
+            <p className="text-sm text-on-surface-variant mb-2">Monday – Friday: 6:45pm – 9:50pm</p>
+            <p className="text-sm text-on-surface-variant">Saturday – Sunday: 10am – 10pm</p>
           </div>
         </div>
 

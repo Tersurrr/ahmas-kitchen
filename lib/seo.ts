@@ -4,14 +4,8 @@ import { siteConfig } from "@/lib/site-config";
 
 const socialImagePath = "/images/amahs-kitchen-social-food.jpg";
 const cuisineTypes = ["African"];
-const serviceDays = [
-  "Tuesday",
-  "Wednesday",
-  "Thursday",
-  "Friday",
-  "Saturday",
-  "Sunday",
-];
+const weekdays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
+const weekendDays = ["Saturday", "Sunday"];
 
 type PageMetadataInput = {
   title: string;
@@ -189,13 +183,21 @@ export function siteStructuredData() {
           "@type": "AdministrativeArea",
           name: "Massachusetts",
         },
-        openingHours: "Tu-Su 11:00-19:00",
-        openingHoursSpecification: {
-          "@type": "OpeningHoursSpecification",
-          dayOfWeek: serviceDays,
-          opens: "11:00",
-          closes: "19:00",
-        },
+        openingHours: ["Mo-Fr 18:45-21:50", "Sa-Su 10:00-22:00"],
+        openingHoursSpecification: [
+          {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: weekdays,
+            opens: "18:45",
+            closes: "21:50",
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: weekendDays,
+            opens: "10:00",
+            closes: "22:00",
+          },
+        ],
         menu: absoluteUrl("/menu"),
         hasMenu: {
           "@id": `${absoluteUrl("/menu")}#menu`,
