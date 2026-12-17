@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { Minus, Plus } from "lucide-react";
 import type { Category, MenuItem } from "@/lib/types";
 import { formatCurrency } from "@/lib/whatsapp";
 import { getDefaultOption, getDisplayPrice, requiresOptionSelection } from "@/lib/menu-options";
@@ -37,17 +38,13 @@ export default function HomeMenu({ sections }: { sections: HomeMenuSection[] }) 
       id="menu"
       className={`max-w-container-max mx-auto px-4 md:px-gutter ${hasItems ? "pt-16 pb-section-gap md:pt-12" : "pt-8 pb-12 md:pt-10 md:pb-16"}`}
     >
-      <div className={`flex items-end justify-between gap-4 ${hasItems ? "mb-10" : ""}`}>
-        <div>
-          <span className="text-sm font-bold tracking-widest uppercase text-secondary">Order with ease</span>
-          <h2 className="mt-2 font-display text-3xl font-bold text-primary md:text-4xl">Menu</h2>
-          <p className="mt-2 text-sm text-on-surface-variant">Choose a meal and add it to your cart in one tap.</p>
-        </div>
+      <div className={`flex flex-wrap items-center justify-between gap-x-4 gap-y-3 ${hasItems ? "mb-8 md:mb-10" : ""}`}>
+        <h2 className="font-display text-3xl font-bold text-primary md:text-4xl">From Our Kitchen</h2>
         <Link
           href="/menu"
-          className="shrink-0 rounded-full border border-primary px-4 py-2 text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-on-primary"
+          className="shrink-0 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-on-primary transition-colors hover:bg-secondary"
         >
-          Full menu
+          View Full Menu
         </Link>
       </div>
 
@@ -73,9 +70,13 @@ export default function HomeMenu({ sections }: { sections: HomeMenuSection[] }) 
                         disabled={!item.is_available}
                         aria-label={`Add ${item.name} to cart`}
                         onClick={() => item.is_available && quickAdd(item)}
-                        className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-secondary text-lg font-bold leading-none text-on-secondary transition-colors hover:bg-secondary-dark disabled:cursor-not-allowed disabled:bg-surface-container-high disabled:text-on-surface-variant"
+                        className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-secondary text-on-secondary shadow-sm transition-colors hover:bg-secondary-dark disabled:cursor-not-allowed disabled:bg-surface-container-high disabled:text-on-surface-variant disabled:shadow-none"
                       >
-                        {item.is_available ? "+" : "—"}
+                        {item.is_available ? (
+                          <Plus size={22} strokeWidth={3} aria-hidden="true" />
+                        ) : (
+                          <Minus size={20} strokeWidth={3} aria-hidden="true" />
+                        )}
                       </button>
                     </li>
                   ))}

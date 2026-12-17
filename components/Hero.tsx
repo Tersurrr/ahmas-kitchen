@@ -26,18 +26,13 @@ export default function Hero() {
               height={128}
               className="h-12 w-12 shrink-0 rounded-full object-cover sm:h-20 sm:w-20 md:h-28 md:w-28 lg:h-32 lg:w-32"
             />
-            <p className="whitespace-nowrap font-brand text-5xl font-semibold leading-none tracking-tight text-[#C9A227] drop-shadow-[0_2px_6px_rgba(0,0,0,0.5)] sm:text-8xl sm:tracking-wide md:text-9xl">
+            <h1 className="whitespace-nowrap font-brand text-5xl font-semibold leading-none tracking-tight text-[#C9A227] drop-shadow-[0_2px_6px_rgba(0,0,0,0.5)] sm:text-8xl sm:tracking-wide md:text-9xl">
               Amahs Kitchen
-            </p>
+            </h1>
           </div>
           <div className="absolute inset-x-6 top-40 flex flex-col items-center sm:contents">
-            <h1
-              className="font-display text-4xl md:text-6xl font-bold text-white max-w-3xl leading-[1.18] drop-shadow-[0_3px_10px_rgba(0,0,0,0.65)] sm:leading-tight sm:drop-shadow-none"
-            >
-              Authentic African Cuisine, Freshly Prepared
-            </h1>
             <p
-              className="mt-5 text-white/90 text-lg max-w-xl drop-shadow-[0_2px_6px_rgba(0,0,0,0.6)] sm:mt-6 sm:drop-shadow-none"
+              className="text-white/90 text-lg max-w-xl drop-shadow-[0_2px_6px_rgba(0,0,0,0.6)]"
             >
               Fresh, flavorful African meals available for pickup and delivery
             </p>
