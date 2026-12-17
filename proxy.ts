@@ -36,6 +36,9 @@ function contentSecurityPolicy(nonce: string | null) {
     `media-src 'self' blob:${supabaseOrigin}`,
     "font-src 'self' data:",
     `connect-src 'self'${supabaseOrigin}${supabaseWebSocketOrigin}`,
+    // The admin photo uploader converts iPhone (HEIC) photos in a background worker that the
+    // converter library starts from a blob: URL. This proxy only runs for /admin pages.
+    "worker-src 'self' blob:",
   ].join("; ");
 }
 

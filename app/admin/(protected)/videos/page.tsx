@@ -6,7 +6,9 @@ import { createClient } from "@/lib/supabase/client";
 import type { Video } from "@/lib/types";
 import { Plus, Pencil, Trash2, X, UploadCloud } from "lucide-react";
 import {
+  IMAGE_INPUT_ACCEPT,
   createVideoThumbnail,
+  prepareImageForUpload,
   safeStorageName,
   validateVideoFile,
 } from "@/lib/client-media";
@@ -124,10 +126,9 @@ export default function AdminVideosPage() {
     setError("");
     let optimizedFile: File;
     try {
-      const { compressImage } = await import("@/lib/client-media");
-      optimizedFile = await compressImage(file);
-    } catch {
-      setError("Please choose a valid image file for the thumbnail.");
+      optimizedFile = await prepareImageForUpload(file);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Please choose a valid image file for the thumbnail.");
       setUploadingThumb(false);
       return;
     }
@@ -295,9 +296,14 @@ export default function AdminVideosPage() {
                   {uploadingThumb ? "Uploading…" : "Upload thumbnail image"}
                   <input
                     type="file"
-                    accept="image/*"
+                    accept={IMAGE_INPUT_ACCEPT}
                     className="hidden"
-                    onChange={(e) => handleThumbUpload(e.target.files?.[0] || null)}
+                    onChange={(e) => {
+                      const file = e.target.files?.[0] || null;
+                      // Clear the picker so choosing the same file again (after an error) still works.
+                      e.target.value = "";
+                      void handleThumbUpload(file);
+                    }}
                   />
                 </label>
               </div>

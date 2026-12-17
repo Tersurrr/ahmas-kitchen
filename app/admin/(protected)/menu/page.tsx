@@ -6,7 +6,7 @@ import { createClient } from "@/lib/supabase/client";
 import type { Category, MenuItem } from "@/lib/types";
 import { formatCurrency } from "@/lib/whatsapp";
 import { Plus, Pencil, Trash2, X, UploadCloud } from "lucide-react";
-import { compressImage, safeStorageName } from "@/lib/client-media";
+import { IMAGE_INPUT_ACCEPT, prepareImageForUpload, safeStorageName } from "@/lib/client-media";
 
 type OptionFormRow = {
   id?: string; // present when this option already exists in the DB
@@ -47,6 +47,8 @@ export default function AdminMenuPage() {
   const [formOpen, setFormOpen] = useState(false);
   const [form, setForm] = useState<FormState>(emptyForm);
   const [uploading, setUploading] = useState(false);
+  const [uploadStatus, setUploadStatus] = useState("");
+  const [unsavedPhotos, setUnsavedPhotos] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
 
@@ -74,6 +76,7 @@ export default function AdminMenuPage() {
   function openNew() {
     setForm(emptyForm);
     setError("");
+    setUnsavedPhotos(false);
     setFormOpen(true);
   }
 
@@ -94,6 +97,7 @@ export default function AdminMenuPage() {
         .map((o) => ({ id: o.id, name: o.name, price: String(o.price), is_default: o.is_default })),
     });
     setError("");
+    setUnsavedPhotos(false);
     setFormOpen(true);
   }
 
@@ -139,38 +143,52 @@ export default function AdminMenuPage() {
     });
   }
 
-  async function handleImageUpload(files: FileList | null) {
-    if (!files || files.length === 0) return;
+  async function handleImageUpload(files: File[]) {
+    if (files.length === 0) return;
     setUploading(true);
     setError("");
     const uploaded: string[] = [];
-    const failures: string[] = [];
+    const problems: string[] = [];
 
-    for (const file of Array.from(files)) {
+    for (const [index, file] of files.entries()) {
+      const counter = files.length > 1 ? ` ${index + 1} of ${files.length}` : "";
+      setUploadStatus(`Preparing photo${counter}…`);
+      let prepared: File;
       try {
-        const optimizedFile = await compressImage(file);
-        const path = `${Date.now()}-${crypto.randomUUID()}-${safeStorageName(optimizedFile.name)}`;
-        const { error: uploadError } = await supabase.storage.from("menu-images").upload(path, optimizedFile, {
+        // Converts iPhone (HEIC) photos and shrinks large ones; its errors explain what to do.
+        prepared = await prepareImageForUpload(file);
+      } catch (err) {
+        problems.push(`${file.name}: ${err instanceof Error ? err.message : "This photo couldn't be used."}`);
+        continue;
+      }
+
+      setUploadStatus(`Uploading photo${counter}…`);
+      const path = `${Date.now()}-${crypto.randomUUID()}-${safeStorageName(prepared.name)}`;
+      try {
+        const { error: uploadError } = await supabase.storage.from("menu-images").upload(path, prepared, {
           cacheControl: "31536000",
-          contentType: optimizedFile.type,
+          contentType: prepared.type,
           upsert: false,
         });
         if (uploadError) throw uploadError;
         const { data } = supabase.storage.from("menu-images").getPublicUrl(path);
         uploaded.push(data.publicUrl);
-      } catch {
-        failures.push(file.name);
+      } catch (err) {
+        const reason = err instanceof Error && err.message ? ` (${err.message})` : "";
+        problems.push(
+          `${file.name}: the upload didn't go through${reason}. Check your internet connection, or sign out and back in, then try again.`
+        );
       }
     }
 
     if (uploaded.length > 0) {
       setForm((f) => ({ ...f, images: [...f.images, ...uploaded] }));
+      setUnsavedPhotos(true);
     }
-    if (failures.length > 0) {
-      setError(
-        `Couldn't upload ${failures.join(", ")}. Check that the "menu-images" storage bucket exists in Supabase and that you're logged in.`
-      );
+    if (problems.length > 0) {
+      setError(problems.join("\n"));
     }
+    setUploadStatus("");
     setUploading(false);
   }
 
@@ -184,7 +202,11 @@ export default function AdminMenuPage() {
       return;
     }
     const itemPrice = Number(form.price);
-    if (!Number.isFinite(itemPrice) || itemPrice <= 0 || itemPrice > 1_000_000) {
+    // Dishes still waiting for a confirmed price are stored at $0. They can be saved with the
+    // price left at $0 (for example to add a photo); a new or changed price must be above zero.
+    const savedPrice = items.find((i) => i.id === form.id)?.price;
+    const keepsUnsetPrice = form.id !== undefined && Number(savedPrice) === 0 && itemPrice === 0;
+    if (!Number.isFinite(itemPrice) || (itemPrice <= 0 && !keepsUnsetPrice) || itemPrice > 1_000_000) {
       setError("Please enter a valid price greater than zero.");
       return;
     }
@@ -269,6 +291,7 @@ export default function AdminMenuPage() {
       }
 
       setFormOpen(false);
+      setUnsavedPhotos(false);
       load();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong while saving. Please try again.");
@@ -544,20 +567,31 @@ export default function AdminMenuPage() {
                 </div>
                 <label className="flex items-center gap-2 justify-center border-2 border-dashed border-outline-variant rounded-lg py-4 cursor-pointer hover:bg-surface-container-low transition-colors text-sm text-on-surface-variant">
                   <UploadCloud size={16} />
-                  {uploading ? "Uploading…" : "Upload images"}
+                  {uploading ? uploadStatus || "Uploading…" : "Upload images"}
                   <input
                     type="file"
-                    accept="image/*"
+                    accept={IMAGE_INPUT_ACCEPT}
                     multiple
+                    disabled={uploading}
                     className="hidden"
-                    onChange={(e) => handleImageUpload(e.target.files)}
+                    onChange={(e) => {
+                      const files = Array.from(e.target.files ?? []);
+                      // Clear the picker so choosing the same photo again (after an error) still works.
+                      e.target.value = "";
+                      void handleImageUpload(files);
+                    }}
                   />
                 </label>
+                {unsavedPhotos && !uploading && (
+                  <p className="mt-2 text-xs text-on-surface-variant">
+                    Photo added. Press Save Item to put it on the menu.
+                  </p>
+                )}
               </div>
             </div>
 
             {error && (
-              <p className="mt-4 text-sm text-red-600 bg-red-50 rounded-lg px-3 py-2">{error}</p>
+              <p className="mt-4 text-sm text-red-600 bg-red-50 rounded-lg px-3 py-2 whitespace-pre-line">{error}</p>
             )}
 
             <button
