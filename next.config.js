@@ -7,21 +7,28 @@ const supabaseUrl = (() => {
   }
 })();
 const supabaseHostname = supabaseUrl?.hostname || "";
-const supabaseOrigin = supabaseUrl?.origin || "";
-const supabaseWebSocketOrigin = supabaseUrl ? ` wss://${supabaseUrl.host}` : "";
+const supabaseSources = supabaseUrl ? [supabaseUrl.origin] : [];
+const supabaseSocketSources = supabaseUrl ? [`wss://${supabaseUrl.host}`] : [];
+
+// Build each directive from a list of sources so they are always separated by
+// a space. A missing space glues two sources into one invalid source, which the
+// browser drops: "'self'https://..." once removed 'self' from connect-src and
+// blocked the checkout's request to /api/orders.
+const directive = (name, ...sources) => [name, ...sources].join(" ");
+
 const publicContentSecurityPolicy = [
-  "default-src 'self'",
-  "base-uri 'self'",
-  "object-src 'none'",
-  "frame-ancestors 'none'",
-  "form-action 'self'",
-  "script-src 'self' 'unsafe-inline'",
-  "style-src 'self' 'unsafe-inline'",
-  "style-src-attr 'unsafe-inline'",
-  `img-src 'self' data: blob:${supabaseOrigin} https://images.unsplash.com`,
-  `media-src 'self' blob:${supabaseOrigin}`,
-  "font-src 'self' data:",
-  `connect-src 'self'${supabaseOrigin}${supabaseWebSocketOrigin}`,
+  directive("default-src", "'self'"),
+  directive("base-uri", "'self'"),
+  directive("object-src", "'none'"),
+  directive("frame-ancestors", "'none'"),
+  directive("form-action", "'self'"),
+  directive("script-src", "'self'", "'unsafe-inline'"),
+  directive("style-src", "'self'", "'unsafe-inline'"),
+  directive("style-src-attr", "'unsafe-inline'"),
+  directive("img-src", "'self'", "data:", "blob:", ...supabaseSources, "https://images.unsplash.com"),
+  directive("media-src", "'self'", "blob:", ...supabaseSources),
+  directive("font-src", "'self'", "data:"),
+  directive("connect-src", "'self'", ...supabaseSources, ...supabaseSocketSources),
 ].join("; ");
 
 const nextConfig = {
