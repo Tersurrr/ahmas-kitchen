@@ -3,8 +3,8 @@ import { ChevronDown, ShieldCheck } from "lucide-react";
 
 export default function Hero() {
   return (
-    // -mt-16 pulls the hero up under the fixed header so the photo fills the whole screen.
-    <section id="home" className="relative -mt-16 h-[100svh] min-h-[560px] w-full overflow-hidden bg-obsidian">
+    // lg:-mt-16 pulls the hero up under the fixed header so the photo fills the whole screen.
+    <section id="home" className="relative h-[100svh] lg:-mt-16 min-h-[560px] w-full overflow-hidden bg-obsidian">
       <Image
         src="https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?q=80&w=2000&auto=format&fit=crop"
         alt="A vibrant spread of freshly prepared African cuisine"

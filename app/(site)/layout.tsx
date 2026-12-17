@@ -11,7 +11,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
     <>
       <JsonLd data={siteStructuredData()} />
       <Header />
-      <main className="pt-16 min-h-screen">{children}</main>
+      <main className="min-h-screen lg:pt-16">{children}</main>
       <FloatingCart />
       <CartDrawer />
       <AddedToCartToast />
