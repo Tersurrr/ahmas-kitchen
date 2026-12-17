@@ -92,12 +92,14 @@ export default async function HomePage() {
           breadcrumbs: [{ name: "Home", path: "/" }],
         })}
       />
-      <Hero />
-      <BusinessOverview />
-      <div className="cabinet-content">
-        <HomeMenu sections={homeSections} />
-        <WhyChooseAmahs slides={whyChooseSlides} />
-        <Footer />
+      <div className="bg-obsidian">
+        <Hero />
+        <BusinessOverview />
+        <div className="cabinet-content">
+          <HomeMenu sections={homeSections} />
+          <WhyChooseAmahs slides={whyChooseSlides} />
+          <Footer />
+        </div>
       </div>
     </>
   );

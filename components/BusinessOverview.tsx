@@ -1,36 +1,35 @@
-import Image from "next/image";
+import { Megaphone } from "lucide-react";
+import Reveal from "./Reveal";
 
+// The welcome message from the kitchen and the latest news, shown right after the hero.
 export default function BusinessOverview() {
   return (
-    <section
-      id="about"
-      aria-label="About Amahs Kitchen"
-      className="mx-auto max-w-container-max scroll-mt-20 px-4 pt-8 pb-6 md:px-gutter md:pt-10 md:pb-8"
-    >
-      <div className="relative isolate flex min-h-[20rem] items-center overflow-hidden rounded-2xl bg-primary shadow-soft">
-        <div className="absolute inset-0 -z-20 md:left-auto md:w-1/2">
-          <Image
-            src="/images/business-overview-food.webp"
-            alt=""
-            aria-hidden="true"
-            fill
-            sizes="(max-width: 768px) calc(100vw - 2rem), 600px"
-            className="object-cover object-[center_56%]"
-          />
-        </div>
-        <div className="absolute inset-0 -z-10 bg-primary/70 md:bg-gradient-to-r md:from-primary md:via-primary/85 md:via-[55%] md:to-transparent" />
+    <section id="about" aria-label="Welcome to Amahs Kitchen" className="scroll-mt-20 bg-obsidian px-4 pt-16 pb-8 md:px-gutter md:pt-24">
+      <div className="mx-auto max-w-3xl text-center">
+        <Reveal>
+          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-champagne">A welcome from our kitchen</p>
+        </Reveal>
+        <Reveal delay={0.1}>
+          <p className="mt-5 font-brand text-[1.9rem] font-medium leading-[1.25] text-white sm:text-[2.4rem] md:text-5xl md:leading-[1.15]">
+            <span className="text-champagne-light">Amahs Kitchen</span> is a registered Massachusetts food business serving
+            African cuisine for everyday meals and special occasions.
+          </p>
+        </Reveal>
 
-        <div className="relative z-10 max-w-3xl px-6 py-12 sm:px-10 md:px-14 md:py-14">
-          <p className="font-brand text-[1.75rem] font-medium leading-[1.25] text-white sm:text-[2.1rem] md:text-[2.6rem] md:leading-[1.18]">
-            <span className="font-bold text-[#E0B43A]">Amahs Kitchen</span> is a registered
-            Massachusetts food business serving African cuisine for everyday meals and special
-            occasions.
-          </p>
-          <p className="mt-5 max-w-2xl font-brand text-xl font-medium leading-snug text-white/85 md:text-2xl">
-            Customers can browse the menu online, choose pickup or delivery, and send their order
-            directly to the kitchen through WhatsApp.
-          </p>
-        </div>
+        <Reveal delay={0.2}>
+          <div className="mx-auto mt-10 flex max-w-xl items-start gap-4 rounded-2xl border border-white/10 bg-white/[0.06] p-5 text-left backdrop-blur-md">
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-accent text-white">
+              <Megaphone size={18} aria-hidden="true" />
+            </span>
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-champagne">News</p>
+              <p className="mt-1 text-[15px] leading-relaxed text-white/85">
+                Customers can browse the menu online, choose pickup or delivery, and send their order directly to the
+                kitchen through WhatsApp.
+              </p>
+            </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
