@@ -5,7 +5,7 @@ import { createClient } from "@/lib/supabase/client";
 import type { Settings } from "@/lib/types";
 import { UploadCloud } from "lucide-react";
 import Image from "next/image";
-import { compressImage, safeStorageName } from "@/lib/client-media";
+import { IMAGE_INPUT_ACCEPT, prepareImageForUpload, safeStorageName } from "@/lib/client-media";
 
 export default function AdminSettingsPage() {
   const [settings, setSettings] = useState<Settings | null>(null);
@@ -34,7 +34,7 @@ export default function AdminSettingsPage() {
     setUploadingLogo(true);
     setError("");
     try {
-      const optimizedFile = await compressImage(file);
+      const optimizedFile = await prepareImageForUpload(file);
       const path = `logo-${Date.now()}-${safeStorageName(optimizedFile.name)}`;
       const { error: uploadError } = await supabase.storage
         .from("menu-images")
@@ -89,7 +89,17 @@ export default function AdminSettingsPage() {
           <label className="flex items-center gap-2 justify-center border-2 border-dashed border-outline-variant rounded-lg py-4 cursor-pointer hover:bg-surface-container-low transition-colors text-sm text-on-surface-variant w-fit px-6">
             <UploadCloud size={16} />
             {uploadingLogo ? "Uploading…" : "Upload logo"}
-            <input type="file" accept="image/*" className="hidden" onChange={(e) => handleLogoUpload(e.target.files?.[0] || null)} />
+            <input
+              type="file"
+              accept={IMAGE_INPUT_ACCEPT}
+              className="hidden"
+              onChange={(e) => {
+                const file = e.target.files?.[0] || null;
+                // Clear the picker so choosing the same file again (after an error) still works.
+                e.target.value = "";
+                void handleLogoUpload(file);
+              }}
+            />
           </label>
         </div>
 
