@@ -3,8 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { Menu, X, ShoppingBag } from "lucide-react";
-import { useCart } from "@/store/cart";
+import { Menu, X } from "lucide-react";
 
 const links = [
   { href: "/", label: "Home" },
@@ -20,8 +19,6 @@ const glassButton =
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [atTop, setAtTop] = useState(true);
-  const totalCount = useCart((s) => s.totalCount());
-  const openCart = useCart((s) => s.openCart);
   const pathname = usePathname();
   const isHome = pathname === "/";
   // On the home page the header floats on the hero photo until the visitor scrolls.
@@ -83,15 +80,7 @@ export default function Header() {
             </nav>
           </div>
 
-          <Link
-            href="/"
-            className={`justify-self-center font-brand text-2xl font-semibold text-champagne-light transition-opacity duration-300 md:text-3xl ${
-              overHero ? "pointer-events-none opacity-0" : "opacity-100"
-            }`}
-            tabIndex={overHero ? -1 : 0}
-          >
-            Amahs Kitchen
-          </Link>
+          <span aria-hidden="true" />
 
           <div className="flex items-center justify-end gap-3">
             <Link
@@ -101,14 +90,6 @@ export default function Header() {
             >
               Order Now
             </Link>
-            <button type="button" aria-label="Open cart" onClick={openCart} className={`${glassButton} relative`}>
-              <ShoppingBag size={20} />
-              {totalCount > 0 && (
-                <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-accent text-[11px] font-bold text-white">
-                  {totalCount}
-                </span>
-              )}
-            </button>
           </div>
         </div>
       </header>
