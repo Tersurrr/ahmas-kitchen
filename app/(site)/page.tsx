@@ -92,7 +92,7 @@ export default async function HomePage() {
           breadcrumbs: [{ name: "Home", path: "/" }],
         })}
       />
-      <div className="bg-obsidian heritage-pattern-dark">
+      <div className="bg-obsidian">
         <Hero />
         <BusinessOverview />
         <div className="cabinet-content">

@@ -4,7 +4,7 @@ import Reveal from "./Reveal";
 // The welcome message from the kitchen and the latest news, shown right after the hero.
 export default function BusinessOverview() {
   return (
-    <section id="about" aria-label="Welcome to Amahs Kitchen" className="scroll-mt-20 px-4 pt-16 pb-8 md:px-gutter md:pt-24">
+    <section id="about" aria-label="Welcome to Amahs Kitchen" className="scroll-mt-20 bg-obsidian px-4 pt-16 pb-8 md:px-gutter md:pt-24">
       <div className="mx-auto max-w-3xl text-center">
         <Reveal>
           <p className="text-xs font-semibold uppercase tracking-[0.3em] text-champagne">A welcome from our kitchen</p>

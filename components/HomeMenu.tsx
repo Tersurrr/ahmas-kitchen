@@ -84,7 +84,7 @@ export default function HomeMenu({ sections }: { sections: HomeMenuSection[] }) 
   }
 
   return (
-    <section id="menu" className="scroll-mt-20 px-4 pt-12 pb-section-gap md:px-gutter md:pt-16">
+    <section id="menu" className="scroll-mt-20 bg-obsidian px-4 pt-12 pb-section-gap md:px-gutter md:pt-16">
       <div className="mx-auto max-w-5xl">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
