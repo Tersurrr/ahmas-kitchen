@@ -17,8 +17,8 @@ export default function Hero() {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-black/10" />
 
-        <div className="relative z-10 flex h-full flex-col items-center justify-center px-6 pt-20 text-center">
-          <div className="absolute inset-x-3 top-16 flex items-center justify-center gap-2 sm:inset-x-auto sm:gap-4 sm:top-16 md:top-20">
+        <div className="relative z-10 flex h-full flex-col items-center px-3 pt-24 text-center sm:px-6 sm:pt-28 md:pt-32">
+          <div className="flex items-center justify-center gap-2 sm:gap-4">
             <Image
               src="/images/amahs-kitchen-logo.webp"
               alt="Amahs Kitchen logo"
@@ -30,13 +30,9 @@ export default function Hero() {
               Amahs Kitchen
             </h1>
           </div>
-          <div className="absolute inset-x-6 top-40 flex flex-col items-center sm:contents">
-            <p
-              className="text-white/90 text-lg max-w-xl drop-shadow-[0_2px_6px_rgba(0,0,0,0.6)]"
-            >
-              Fresh, flavorful African meals available for pickup and delivery
-            </p>
-          </div>
+          <p className="mt-4 max-w-xl px-3 text-lg text-white/90 drop-shadow-[0_2px_6px_rgba(0,0,0,0.6)] sm:mt-6">
+            Fresh, flavorful African meals available for pickup and delivery
+          </p>
         </div>
       </div>
 
