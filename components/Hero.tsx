@@ -5,8 +5,8 @@ import { ShieldCheck } from "lucide-react";
 
 export default function Hero() {
   return (
-    <section id="home" className="relative scroll-mt-16">
-      <div className="relative h-[68vh] h-[68dvh] min-h-[520px] w-full overflow-hidden sm:h-[85vh] sm:h-[85dvh] sm:min-h-[560px]">
+    <section id="home" className="relative -mt-16">
+      <div className="relative h-[calc(68vh+4rem)] h-[calc(68dvh+4rem)] min-h-[584px] w-full overflow-hidden sm:h-[calc(85vh+4rem)] sm:h-[calc(85dvh+4rem)] sm:min-h-[624px]">
         <Image
           src="https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?q=80&w=2000&auto=format&fit=crop"
           alt="A vibrant spread of freshly prepared African cuisine"
