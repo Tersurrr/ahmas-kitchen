@@ -1,25 +1,11 @@
 import Image from "next/image";
 
-const MENU_IMAGES = "https://yhxpaadaaxohtagsbwha.supabase.co/storage/v1/object/public/menu-images";
-
-// Photos crossfade one after another. All but the first are dishes from the kitchen's own menu.
+// Unsplash photos that crossfade one after another.
 const SLIDES = [
-  {
-    src: "https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?q=80&w=2000&auto=format&fit=crop",
-    alt: "A vibrant spread of freshly prepared African cuisine",
-  },
-  {
-    src: `${MENU_IMAGES}/1783935976673-b6679e57-e6c6-4a52-a327-a51a9775b07d-whatsapp-image-2026-07-12-at-12-09-52-pm.webp`,
-    alt: "Poulet DG with fried plantains and peppers",
-  },
-  {
-    src: `${MENU_IMAGES}/1797458623818-cb01a158-26a2-4b9b-847c-ce4b3e7276e1-033de566-e61b-46d7-a5f9-cf1ce5882979.jpeg`,
-    alt: "Fried pork and fried plantains with onions",
-  },
-  {
-    src: `${MENU_IMAGES}/1784405245705-415b0266-1e1b-419e-9140-db1abfae4233-d64e0e7c-5b5c-40b5-aede-9e6fb16c9930.jpeg`,
-    alt: "Mbongo Tchobi with boiled plantains",
-  },
+  { src: "https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?q=80&w=2000&auto=format&fit=crop", alt: "A vibrant spread of freshly prepared African cuisine" },
+  { src: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?q=80&w=2000&auto=format&fit=crop", alt: "Spiced meat skewers on a smoky grill" },
+  { src: "https://images.unsplash.com/photo-1626074353765-517a681e40be?q=80&w=2000&auto=format&fit=crop", alt: "Spicy grilled chicken on a dark plate" },
+  { src: "https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?q=80&w=2000&auto=format&fit=crop", alt: "A bowl of red pepper stew with chilies" },
 ];
 
 function RisingWord({ word, delay, className }: { word: string; delay: number; className?: string }) {
