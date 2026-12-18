@@ -77,11 +77,11 @@ export default function WhyChooseAmahs({ slides }: { slides: WhyChooseSlide[] })
       aria-labelledby="why-amahs-title"
       className="mx-auto max-w-container-max px-4 pb-section-gap md:px-gutter"
     >
-      <h2 id="why-amahs-title" className="text-center font-display text-3xl font-bold text-white md:text-4xl">
-        Why choose{" "}
-        <span className="whitespace-nowrap font-brand text-[2.15rem] font-medium italic text-white md:text-5xl">
-          Amahs Kitchen
-        </span>
+      <h2
+        id="why-amahs-title"
+        className="text-center font-mont text-2xl font-semibold uppercase leading-snug tracking-[0.35em] text-white md:text-3xl"
+      >
+        Why choose <span className="whitespace-nowrap">Amahs Kitchen</span>
       </h2>
       <ul className="sr-only">
         {slides.map((slide) => (
@@ -91,7 +91,7 @@ export default function WhyChooseAmahs({ slides }: { slides: WhyChooseSlide[] })
 
       <div
         ref={boxRef}
-        className={`mt-8 grid overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] transition-all duration-700 ease-out md:grid-cols-2 ${
+        className={`mt-8 grid overflow-hidden border border-white/10 bg-white/[0.03] transition-all duration-700 ease-out md:grid-cols-2 ${
           waitingToReveal ? "translate-y-10 opacity-0" : "translate-y-0 opacity-100"
         }`}
       >
@@ -130,10 +130,10 @@ export default function WhyChooseAmahs({ slides }: { slides: WhyChooseSlide[] })
                     isActive ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0"
                   }`}
                 >
-                  <p className="font-brand text-[2.6rem] font-semibold leading-[1.05] text-white md:text-6xl">
+                  <p className="font-mont text-2xl font-semibold uppercase leading-snug tracking-[0.2em] text-white md:text-4xl">
                     {slide.reason}
                   </p>
-                  <p className="mt-4 text-sm text-white/70">Pictured: {slide.dishName}</p>
+                  <p className="mt-4 font-mont text-[0.7rem] uppercase tracking-[0.25em] text-white/60">Pictured: {slide.dishName}</p>
                 </div>
               );
             })}
@@ -143,8 +143,8 @@ export default function WhyChooseAmahs({ slides }: { slides: WhyChooseSlide[] })
             {slides.map((slide, index) => (
               <span
                 key={slide.reason}
-                className={`h-1 rounded-full transition-all duration-500 ${
-                  index === active ? "w-8 bg-white" : "w-4 bg-white/30"
+                className={`h-0.5 transition-all duration-500 ${
+                  index === active ? "w-8 bg-copper" : "w-4 bg-white/30"
                 }`}
               />
             ))}
@@ -153,7 +153,7 @@ export default function WhyChooseAmahs({ slides }: { slides: WhyChooseSlide[] })
           <div className="mt-8 flex items-center gap-3">
             <Link
               href="/menu"
-              className="inline-flex items-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-black transition-colors hover:bg-white/85"
+              className="inline-flex items-center bg-white px-6 py-3 font-mont text-xs font-semibold uppercase tracking-[0.3em] text-ink transition-colors hover:bg-copper hover:text-white"
             >
               Order Now
             </Link>
@@ -162,7 +162,7 @@ export default function WhyChooseAmahs({ slides }: { slides: WhyChooseSlide[] })
                 type="button"
                 onClick={() => setUserPaused(playing)}
                 aria-label={playing ? "Pause the photo slideshow" : "Play the photo slideshow"}
-                className="grid h-11 w-11 place-items-center rounded-full border border-white/35 text-white transition-colors hover:bg-white/10"
+                className="grid h-11 w-11 place-items-center border border-white/35 text-white transition-colors hover:bg-white/10"
               >
                 {playing ? <Pause size={18} aria-hidden="true" /> : <Play size={18} aria-hidden="true" />}
               </button>

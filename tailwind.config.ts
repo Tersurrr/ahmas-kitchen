@@ -25,6 +25,8 @@ const config: Config = {
         primary: "#1A1514",
         "primary-dark": "#0C0C0C",
         obsidian: "#0C0C0C",
+        ink: "#1C100D",
+        copper: "#BA9370",
         "champagne-light": "#D6CCA8",
         accent: "#6B2226",
         "accent-dark": "#521A1D",
@@ -40,10 +42,11 @@ const config: Config = {
         background: "#F7F2EA",
       },
       fontFamily: {
-        display: ["Playfair Display", "serif"],
-        body: ["Inter", "sans-serif"],
+        display: ["var(--font-playfair)", "Playfair Display", "serif"],
+        body: ["var(--font-inter)", "Inter", "sans-serif"],
         brand: ["var(--font-cormorant)", "Playfair Display", "serif"],
         script: ["var(--font-caveat)", "cursive"],
+        mont: ["var(--font-montserrat)", "Montserrat", "sans-serif"],
       },
       borderRadius: {
         DEFAULT: "0.5rem",
