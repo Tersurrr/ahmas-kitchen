@@ -54,7 +54,7 @@ export default function WelcomeNotification() {
     <aside
       role="status"
       aria-label="Welcome to Amahs Kitchen"
-      className={`fixed z-[60] bottom-6 right-4 w-[calc(100%-2rem)] max-w-sm rounded-2xl border border-white/15 bg-obsidian/80 p-5 text-white shadow-modal backdrop-blur-xl transition-all duration-[400ms] ease-out ${visible ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"}`}
+      className={`fixed z-[60] bottom-[calc(6rem+env(safe-area-inset-bottom))] right-4 lg:bottom-6 w-[calc(100%-2rem)] max-w-sm rounded-2xl border border-white/15 bg-obsidian/80 p-5 text-white shadow-modal backdrop-blur-xl transition-all duration-[400ms] ease-out ${visible ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"}`}
     >
       <button onClick={dismiss} aria-label="Dismiss welcome message" className="absolute right-3 top-3 rounded-full p-1 text-lg leading-none text-white/70 hover:bg-white/10">
         ×
