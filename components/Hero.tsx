@@ -17,8 +17,8 @@ export default function Hero() {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-black/10" />
 
-        <div className="relative z-10 flex h-full flex-col items-center px-3 pt-24 text-center sm:px-6 sm:pt-28 md:pt-32">
-          <div className="flex items-center justify-center gap-2 sm:gap-4">
+        <div className="relative z-10 flex h-full flex-col items-center justify-center px-6 pt-20 text-center">
+          <div className="absolute inset-x-3 top-16 flex items-center justify-center gap-2 sm:inset-x-auto sm:gap-4 sm:top-16 md:top-20">
             <Image
               src="/images/amahs-kitchen-logo.webp"
               alt="Amahs Kitchen logo"
@@ -26,13 +26,22 @@ export default function Hero() {
               height={128}
               className="h-12 w-12 shrink-0 rounded-full object-cover sm:h-20 sm:w-20 md:h-28 md:w-28 lg:h-32 lg:w-32"
             />
-            <h1 className="whitespace-nowrap font-brand text-5xl font-semibold leading-none tracking-tight text-[#C9A227] drop-shadow-[0_2px_6px_rgba(0,0,0,0.5)] sm:text-8xl sm:tracking-wide md:text-9xl">
+            <p className="whitespace-nowrap font-brand text-5xl font-semibold leading-none tracking-tight text-[#C9A227] drop-shadow-[0_2px_6px_rgba(0,0,0,0.5)] sm:text-8xl sm:tracking-wide md:text-9xl">
               Amahs Kitchen
-            </h1>
+            </p>
           </div>
-          <p className="mt-4 max-w-xl px-3 text-lg text-white/90 drop-shadow-[0_2px_6px_rgba(0,0,0,0.6)] sm:mt-6">
-            Fresh, flavorful African meals available for pickup and delivery
-          </p>
+          <div className="absolute inset-x-6 top-40 flex flex-col items-center sm:contents">
+            <h1
+              className="font-display text-4xl md:text-6xl font-bold text-white max-w-3xl leading-[1.18] drop-shadow-[0_3px_10px_rgba(0,0,0,0.65)] sm:leading-tight sm:drop-shadow-none"
+            >
+              Authentic African Cuisine, Freshly Prepared
+            </h1>
+            <p
+              className="mt-5 text-white/90 text-lg max-w-xl drop-shadow-[0_2px_6px_rgba(0,0,0,0.6)] sm:mt-6 sm:drop-shadow-none"
+            >
+              Fresh, flavorful African meals available for pickup and delivery
+            </p>
+          </div>
         </div>
       </div>
 

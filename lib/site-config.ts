@@ -67,26 +67,19 @@ export function restaurantJsonLd() {
       "@type": "State",
       name: "Massachusetts",
     },
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: [
-          "https://schema.org/Monday",
-          "https://schema.org/Tuesday",
-          "https://schema.org/Wednesday",
-          "https://schema.org/Thursday",
-          "https://schema.org/Friday",
-        ],
-        opens: "18:45",
-        closes: "21:50",
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["https://schema.org/Saturday", "https://schema.org/Sunday"],
-        opens: "10:00",
-        closes: "22:00",
-      },
-    ],
+    openingHoursSpecification: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: [
+        "https://schema.org/Tuesday",
+        "https://schema.org/Wednesday",
+        "https://schema.org/Thursday",
+        "https://schema.org/Friday",
+        "https://schema.org/Saturday",
+        "https://schema.org/Sunday",
+      ],
+      opens: "11:00",
+      closes: "19:00",
+    },
     ...(ownerName
       ? {
           founder: {
