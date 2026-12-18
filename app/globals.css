@@ -221,34 +221,3 @@ body {
   .animate-seal-spin { animation: none; }
   .animate-draw-line { animation: none; stroke-dashoffset: 0; }
 }
-
-/* Brand loading screen: shows the name for a moment, then fades away. Never blocks taps. */
-@keyframes preloader-out {
-  to { opacity: 0; visibility: hidden; }
-}
-.preloader {
-  pointer-events: none;
-  animation: preloader-out 0.7s 1.2s ease forwards;
-}
-@keyframes preloader-word {
-  from { opacity: 0; letter-spacing: 0.2em; }
-  to { opacity: 1; }
-}
-.preloader-word {
-  animation: preloader-word 1s ease-out both;
-}
-
-/* Copper shards drifting slowly behind the about text. */
-@keyframes shard-drift {
-  0%, 100% { transform: translate(0, 0) rotate(0deg); }
-  50% { transform: translate(var(--dx, 14px), var(--dy, -18px)) rotate(var(--r, 25deg)); }
-}
-.shard {
-  animation: shard-drift var(--t, 9s) ease-in-out infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .preloader { animation-delay: 0.2s; animation-duration: 0.2s; }
-  .preloader-word { animation: none; }
-  .shard { animation: none; }
-}

@@ -4,7 +4,6 @@ import BusinessOverview from "@/components/BusinessOverview";
 import HomeMenu from "@/components/HomeMenu";
 import WhyChooseAmahs, { type WhyChooseSlide } from "@/components/WhyChooseAmahs";
 import Footer from "@/components/Footer";
-import Preloader from "@/components/Preloader";
 import JsonLd from "@/components/JsonLd";
 import { getCategories, getMenuItems } from "@/lib/data";
 import { createPageMetadata, webPageStructuredData } from "@/lib/seo";
@@ -93,11 +92,10 @@ export default async function HomePage() {
           breadcrumbs: [{ name: "Home", path: "/" }],
         })}
       />
-      <Preloader />
-      <div className="bg-ink">
+      <div className="bg-black">
         <Hero />
         <BusinessOverview />
-        <div>
+        <div className="cabinet-content">
           <HomeMenu sections={homeSections} />
           <WhyChooseAmahs slides={whyChooseSlides} />
           <Footer />

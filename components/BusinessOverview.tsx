@@ -1,35 +1,35 @@
+import { Megaphone } from "lucide-react";
 import Reveal from "./Reveal";
-import Shards from "./Shards";
 
-// About: the welcome from the kitchen and the latest news, set in small spaced capitals.
+// The welcome message from the kitchen and the latest news, shown right after the hero.
 export default function BusinessOverview() {
   return (
-    <section id="about" aria-labelledby="about-title" className="relative scroll-mt-20 bg-ink px-6 py-20 md:px-gutter md:py-28">
-      <Shards />
-      <div className="relative mx-auto max-w-5xl">
+    <section id="about" aria-label="Welcome to Amahs Kitchen" className="scroll-mt-20 bg-black px-4 pt-16 pb-8 md:px-gutter md:pt-24">
+      <div className="mx-auto max-w-3xl text-center">
         <Reveal>
-          <h2 id="about-title" className="text-center font-mont text-3xl font-semibold uppercase tracking-[0.5em] text-white md:text-4xl">
-            <span className="pl-[0.5em]">About</span>
-          </h2>
+          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-white/50">A welcome from our kitchen</p>
+        </Reveal>
+        <Reveal delay={0.1}>
+          <p className="mt-5 font-brand text-[1.9rem] font-medium leading-[1.25] text-white sm:text-[2.4rem] md:text-5xl md:leading-[1.15]">
+            <span className="italic">Amahs Kitchen</span> is a registered Massachusetts food business serving
+            African cuisine for everyday meals and special occasions.
+          </p>
         </Reveal>
 
-        <div className="mt-12 grid gap-10 text-center md:grid-cols-2 md:gap-16 md:text-left">
-          <Reveal delay={0.1}>
-            <p className="font-mont text-[0.8rem] uppercase leading-[1.9] tracking-[0.18em] text-white/85">
-              Amahs Kitchen is a registered Massachusetts food business serving African cuisine for everyday meals and
-              special occasions.
-            </p>
-          </Reveal>
-          <Reveal delay={0.2}>
+        <Reveal delay={0.2}>
+          <div className="mx-auto mt-10 flex max-w-xl items-start gap-4 rounded-2xl border border-white/10 bg-white/[0.06] p-5 text-left backdrop-blur-md">
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white text-black">
+              <Megaphone size={18} aria-hidden="true" />
+            </span>
             <div>
-              <p className="font-mont text-[0.7rem] font-semibold uppercase tracking-[0.35em] text-copper">News</p>
-              <p className="mt-3 font-mont text-[0.8rem] uppercase leading-[1.9] tracking-[0.18em] text-white/85">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/50">News</p>
+              <p className="mt-1 text-[15px] leading-relaxed text-white/85">
                 Customers can browse the menu online, choose pickup or delivery, and send their order directly to the
                 kitchen through WhatsApp.
               </p>
             </div>
-          </Reveal>
-        </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

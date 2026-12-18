@@ -25,7 +25,7 @@ export default function BottomNav() {
       aria-label="Main"
       className="fixed inset-x-0 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-50 flex justify-center lg:hidden"
     >
-      <ul className="flex items-center gap-2 rounded-full border border-white/10 bg-ink/90 p-1.5 shadow-[0_14px_36px_rgba(0,0,0,0.45)] backdrop-blur-xl">
+      <ul className="flex items-center gap-2 rounded-full border border-white/10 bg-black/85 p-1.5 shadow-[0_14px_36px_rgba(0,0,0,0.45)] backdrop-blur-xl">
         {items.map(({ href, label, icon: Icon, isActive }) => {
           const active = isActive(pathname);
           return (

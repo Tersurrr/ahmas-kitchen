@@ -26,14 +26,6 @@ const cormorant = localFont({
   display: "swap",
 });
 
-// Wide-spaced capitals for the landing page headings and labels.
-const montserrat = localFont({
-  src: "./fonts/montserrat-latin-variable.woff2",
-  weight: "100 900",
-  variable: "--font-montserrat",
-  display: "swap",
-});
-
 // Handwritten accent, used sparingly (hero note).
 const caveat = localFont({
   src: "./fonts/caveat-latin-variable.woff2",
@@ -126,7 +118,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`${inter.variable} ${playfair.variable} ${cormorant.variable} ${caveat.variable} ${montserrat.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${inter.variable} ${playfair.variable} ${cormorant.variable} ${caveat.variable}`}>
       <head>
         <link rel="preconnect" href="https://images.unsplash.com" />
         <link rel="dns-prefetch" href="https://images.unsplash.com" />

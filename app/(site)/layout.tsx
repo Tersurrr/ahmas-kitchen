@@ -12,7 +12,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
     <>
       <JsonLd data={siteStructuredData()} />
       <Header />
-      <main className="min-h-screen pb-24 has-[#home]:pb-0 lg:pt-20 lg:pb-0">{children}</main>
+      <main className="min-h-screen pb-24 has-[#home]:pb-0 lg:pt-16 lg:pb-0">{children}</main>
       <BottomNav />
       <FloatingCart />
       <CartDrawer />

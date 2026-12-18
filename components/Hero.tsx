@@ -1,5 +1,4 @@
 import Image from "next/image";
-import RegistrationSeal from "./RegistrationSeal";
 
 // Unsplash photos that crossfade one after another.
 const SLIDES = [
@@ -23,7 +22,8 @@ function RisingWord({ word, delay, className }: { word: string; delay: number; c
 
 export default function Hero() {
   return (
-    <section id="home" className="relative h-[100svh] min-h-[600px] w-full overflow-hidden bg-ink lg:h-[calc(100svh-5rem)]">
+    // lg:-mt-16 pulls the hero up under the fixed header so the photo fills the whole screen.
+    <section id="home" className="relative h-[100svh] lg:-mt-16 min-h-[620px] w-full overflow-hidden bg-black">
       <div className="absolute inset-0">
         {SLIDES.map((s, i) => (
           <div key={s.src} className="hero-slide absolute inset-0" style={{ animationDelay: `${i * 7}s` }}>
@@ -32,30 +32,46 @@ export default function Hero() {
         ))}
       </div>
 
-      {/* Even dark wash so the centred title reads, fading into the page colour at the bottom. */}
-      <div className="absolute inset-0 bg-black/50" />
-      <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-b from-transparent to-ink" />
-      <div className="hero-grain pointer-events-none absolute inset-0 opacity-[0.1] mix-blend-overlay" />
+      {/* Darken the edges so the type reads, and add a little film grain. */}
+      <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/25 via-45% to-black" />
+      <div className="hero-grain pointer-events-none absolute inset-0 opacity-[0.12] mix-blend-overlay" />
 
-      {/* On phones the seal sits at the top; on computers it is in the header. */}
-      <RegistrationSeal id="seal-ring-hero" className="absolute left-1/2 top-8 z-20 h-24 w-24 -translate-x-1/2 text-base lg:hidden" />
+      {/* Round seal with the registration, turning slowly. */}
+      <div className="absolute right-5 top-8 z-20 h-28 w-28 sm:right-10 lg:right-16 lg:top-28 lg:h-44 lg:w-44">
+        <svg viewBox="0 0 200 200" className="animate-seal-spin h-full w-full" role="img" aria-label="Registered business, State of Massachusetts">
+          <defs>
+            <path id="seal-ring" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0" />
+          </defs>
+          <text className="fill-white font-body" fontSize="14" fontWeight="500" letterSpacing="3">
+            <textPath href="#seal-ring" textLength="470" lengthAdjust="spacing">
+              REGISTERED BUSINESS · STATE OF MASSACHUSETTS ·
+            </textPath>
+          </text>
+        </svg>
+        <span
+          className="absolute inset-[26%] grid place-items-center rounded-full border border-white/40 font-brand text-2xl italic text-white lg:text-3xl"
+          aria-hidden="true"
+        >
+          MA
+        </span>
+      </div>
 
-      <div className="relative z-10 flex h-full flex-col items-center justify-center px-6 pb-16 text-center lg:pb-0">
-        <h1 className="font-mont font-semibold uppercase leading-[1.1] text-white" aria-label="Amahs Kitchen">
-          <span className="block pl-[0.3em] text-[2.6rem] tracking-[0.3em] sm:text-6xl lg:text-7xl">
-            <RisingWord word="Amahs" delay={1300} />
-          </span>
-          <span className="block pl-[0.3em] text-[2.6rem] tracking-[0.3em] sm:text-6xl lg:text-7xl">
-            <RisingWord word="Kitchen" delay={1550} />
-          </span>
+      <div className="relative z-10 mx-auto flex h-full max-w-6xl flex-col justify-end px-6 pb-[calc(8rem+env(safe-area-inset-bottom))] sm:px-10 lg:pb-20">
+        <h1 className="font-brand leading-[0.85] tracking-tight text-white" aria-label="Amahs Kitchen">
+          <RisingWord word="Amahs" delay={150} className="text-[4.5rem] font-light sm:text-8xl lg:text-[10rem]" />
+          <br />
+          <RisingWord
+            word="Kitchen"
+            delay={420}
+            className="pl-8 text-[5rem] font-medium italic sm:pl-16 sm:text-[6.5rem] lg:pl-28 lg:text-[10.5rem]"
+          />
         </h1>
 
-        <p style={{ animationDelay: "2100ms" }} className="animate-hero-rise relative mt-6 inline-block font-script text-2xl text-white/90  sm:text-3xl lg:text-4xl">
+        <p className="animate-hero-rise relative mt-5 inline-block self-start -rotate-2 pl-10 font-script text-2xl text-white/85 [animation-delay:900ms] sm:pl-20 sm:text-3xl lg:pl-32 lg:text-4xl">
           cooked with love, served with flavor
-          <svg className="absolute -bottom-2 left-0 w-full" viewBox="0 0 300 12" fill="none" aria-hidden="true">
+          <svg className="absolute -bottom-2 left-10 w-[85%] sm:left-20 lg:left-32" viewBox="0 0 300 12" fill="none" aria-hidden="true">
             <path
-              className="animate-draw-line text-copper"
-              style={{ animationDelay: "2.4s" }}
+              className="animate-draw-line"
               d="M2 8 C 60 2, 120 11, 180 6 S 270 3, 298 7"
               stroke="currentColor"
               strokeWidth="2"
@@ -63,7 +79,6 @@ export default function Hero() {
             />
           </svg>
         </p>
-
       </div>
     </section>
   );

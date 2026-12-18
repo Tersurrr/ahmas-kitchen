@@ -8,7 +8,7 @@ const PHONE_DISPLAY = process.env.NEXT_PUBLIC_BUSINESS_PHONE || "+1 (857) 261-59
 
 export default function Footer() {
   return (
-    <footer id="contact" className="border-t border-white/10 bg-ink pt-16 pb-[calc(7.5rem+env(safe-area-inset-bottom))] lg:pb-[calc(2.5rem+env(safe-area-inset-bottom))] px-4 md:px-gutter">
+    <footer id="contact" className="border-t border-white/10 bg-black pt-16 pb-[calc(7.5rem+env(safe-area-inset-bottom))] lg:pb-[calc(2.5rem+env(safe-area-inset-bottom))] px-4 md:px-gutter">
       <div className="max-w-container-max mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
           <div>
@@ -16,7 +16,7 @@ export default function Footer() {
               Amahs kitchen is a professionally operated food business committed to
               serving authentic African cuisine.
             </p>
-            <p className="font-mont text-[0.7rem] font-semibold tracking-[0.35em] uppercase text-copper mb-3">
+            <p className="text-xs font-bold tracking-widest uppercase text-white mb-3">
               Follow us
             </p>
             <div className="flex flex-wrap gap-3">
@@ -25,7 +25,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp"
-                className="inline-flex h-10 items-center gap-2 border border-white/15 px-3 text-sm font-semibold text-white hover:bg-white hover:text-black transition-all"
+                className="inline-flex h-10 items-center gap-2 rounded-full border border-white/15 px-3 text-sm font-semibold text-white hover:bg-white hover:text-black transition-all"
               >
                 <MessageCircle size={18} />
                 WhatsApp
@@ -35,7 +35,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Amahs Kitchen on Facebook"
-                className="inline-flex h-10 items-center gap-2 border border-white/15 px-3 text-sm font-semibold text-white hover:bg-white hover:text-black transition-all"
+                className="inline-flex h-10 items-center gap-2 rounded-full border border-white/15 px-3 text-sm font-semibold text-white hover:bg-white hover:text-black transition-all"
               >
                 <Facebook size={18} />
                 Facebook
@@ -45,7 +45,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Amahs Kitchen on TikTok"
-                className="inline-flex h-10 items-center gap-2 border border-white/15 px-3 text-sm font-semibold text-white hover:bg-white hover:text-black transition-all"
+                className="inline-flex h-10 items-center gap-2 rounded-full border border-white/15 px-3 text-sm font-semibold text-white hover:bg-white hover:text-black transition-all"
               >
                 <Music2 size={18} />
                 TikTok
@@ -54,7 +54,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h2 className="font-mont text-[0.7rem] font-semibold tracking-[0.35em] uppercase text-copper mb-5">
+            <h2 className="text-xs font-bold tracking-widest uppercase text-white mb-5">
               Quick Links
             </h2>
             <ul className="space-y-3 text-sm">
@@ -69,7 +69,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h2 className="font-mont text-[0.7rem] font-semibold tracking-[0.35em] uppercase text-copper mb-5">
+            <h2 className="text-xs font-bold tracking-widest uppercase text-white mb-5">
               Contact
             </h2>
             <ul className="space-y-3 text-sm">
@@ -97,7 +97,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h2 className="font-mont text-[0.7rem] font-semibold tracking-[0.35em] uppercase text-copper mb-5">
+            <h2 className="text-xs font-bold tracking-widest uppercase text-white mb-5">
               Hours
             </h2>
             <p className="text-sm text-white/60 mb-2">Monday – Friday: 6:45pm – 9:50pm</p>
