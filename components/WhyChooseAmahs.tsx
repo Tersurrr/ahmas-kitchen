@@ -77,9 +77,9 @@ export default function WhyChooseAmahs({ slides }: { slides: WhyChooseSlide[] })
       aria-labelledby="why-amahs-title"
       className="mx-auto max-w-container-max px-4 pb-section-gap md:px-gutter"
     >
-      <h2 id="why-amahs-title" className="text-center font-display text-3xl font-bold text-primary md:text-4xl">
+      <h2 id="why-amahs-title" className="text-center font-display text-3xl font-bold text-white md:text-4xl">
         Why choose{" "}
-        <span className="whitespace-nowrap font-brand text-[2.15rem] font-bold text-secondary-dark md:text-5xl">
+        <span className="whitespace-nowrap font-brand text-[2.15rem] font-medium italic text-white md:text-5xl">
           Amahs Kitchen
         </span>
       </h2>
@@ -91,7 +91,7 @@ export default function WhyChooseAmahs({ slides }: { slides: WhyChooseSlide[] })
 
       <div
         ref={boxRef}
-        className={`mt-8 grid overflow-hidden rounded-2xl bg-primary shadow-soft transition-all duration-700 ease-out md:grid-cols-2 ${
+        className={`mt-8 grid overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] transition-all duration-700 ease-out md:grid-cols-2 ${
           waitingToReveal ? "translate-y-10 opacity-0" : "translate-y-0 opacity-100"
         }`}
       >
@@ -144,7 +144,7 @@ export default function WhyChooseAmahs({ slides }: { slides: WhyChooseSlide[] })
               <span
                 key={slide.reason}
                 className={`h-1 rounded-full transition-all duration-500 ${
-                  index === active ? "w-8 bg-secondary" : "w-4 bg-white/30"
+                  index === active ? "w-8 bg-white" : "w-4 bg-white/30"
                 }`}
               />
             ))}
@@ -153,7 +153,7 @@ export default function WhyChooseAmahs({ slides }: { slides: WhyChooseSlide[] })
           <div className="mt-8 flex items-center gap-3">
             <Link
               href="/menu"
-              className="inline-flex items-center rounded-full bg-secondary px-6 py-3 text-sm font-semibold text-on-secondary transition-colors hover:bg-secondary-dark"
+              className="inline-flex items-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-black transition-colors hover:bg-white/85"
             >
               Order Now
             </Link>

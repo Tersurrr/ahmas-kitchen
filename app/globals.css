@@ -193,14 +193,12 @@ body {
 }
 .hero-slide:first-child { opacity: 1; }
 
-/* The registration tag swings a little on its string. */
-@keyframes tag-swing {
-  0%, 100% { transform: rotate(-4deg); }
-  50% { transform: rotate(3deg); }
+/* The registration seal turns slowly. */
+@keyframes seal-spin {
+  to { transform: rotate(360deg); }
 }
-.animate-tag-swing {
-  transform-origin: 50% 0;
-  animation: tag-swing 5s ease-in-out infinite;
+.animate-seal-spin {
+  animation: seal-spin 40s linear infinite;
 }
 
 /* Hand-drawn underline draws itself in. */
@@ -220,6 +218,6 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .hero-slide { animation: none; }
   .hero-slide:not(:first-child) { display: none; }
-  .animate-tag-swing { animation: none; transform: rotate(-3deg); }
+  .animate-seal-spin { animation: none; }
   .animate-draw-line { animation: none; stroke-dashoffset: 0; }
 }

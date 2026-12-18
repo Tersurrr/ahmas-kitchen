@@ -25,7 +25,7 @@ export default function BottomNav() {
       aria-label="Main"
       className="fixed inset-x-0 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-50 flex justify-center lg:hidden"
     >
-      <ul className="flex items-center gap-2 rounded-full border border-white/10 bg-obsidian/90 p-1.5 shadow-[0_14px_36px_rgba(0,0,0,0.45)] backdrop-blur-xl">
+      <ul className="flex items-center gap-2 rounded-full border border-white/10 bg-black/85 p-1.5 shadow-[0_14px_36px_rgba(0,0,0,0.45)] backdrop-blur-xl">
         {items.map(({ href, label, icon: Icon, isActive }) => {
           const active = isActive(pathname);
           return (
@@ -39,11 +39,11 @@ export default function BottomNav() {
                 {active && (
                   <motion.span
                     layoutId="bottom-nav-active"
-                    className="absolute inset-y-0 inset-x-2 rounded-full bg-accent shadow-[0_6px_18px_rgba(107,34,38,0.55)]"
+                    className="absolute inset-y-0 inset-x-2 rounded-full bg-white"
                     transition={{ type: "spring", damping: 24, stiffness: 320 }}
                   />
                 )}
-                <Icon size={22} strokeWidth={1.6} className={`relative ${active ? "text-white" : ""}`} aria-hidden="true" />
+                <Icon size={22} strokeWidth={1.6} className={`relative ${active ? "text-black" : ""}`} aria-hidden="true" />
               </Link>
             </li>
           );

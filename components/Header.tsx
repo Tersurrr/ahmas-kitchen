@@ -34,7 +34,7 @@ export default function Header() {
     <>
       <header
         className={`fixed inset-x-0 top-0 z-50 hidden transition-colors lg:block duration-300 ${
-          overHero ? "bg-transparent" : "border-b border-white/10 bg-obsidian/75 backdrop-blur-md"
+          overHero ? "bg-transparent" : "border-b border-white/10 bg-black/75 backdrop-blur-md"
         }`}
       >
         <div className="mx-auto grid h-16 max-w-container-max grid-cols-[1fr_auto_1fr] items-center px-4 md:h-20 md:px-gutter">
@@ -59,7 +59,7 @@ export default function Header() {
             <Link
               href="/menu"
               prefetch={true}
-              className="hidden items-center rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-dark md:inline-flex"
+              className="hidden items-center rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-black transition-colors hover:bg-white/85 md:inline-flex"
             >
               Order Now
             </Link>

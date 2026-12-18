@@ -33,7 +33,7 @@ function DishCard({ item, onAdd }: { item: MenuItem; onAdd: (item: MenuItem) => 
         {photo ? (
           <Image src={photo} alt={item.name} fill sizes="128px" className="object-cover" />
         ) : (
-          <div className="grid h-full w-full place-items-center text-champagne/70">
+          <div className="grid h-full w-full place-items-center text-white/50">
             <UtensilsCrossed size={30} aria-hidden="true" />
           </div>
         )}
@@ -44,13 +44,13 @@ function DishCard({ item, onAdd }: { item: MenuItem; onAdd: (item: MenuItem) => 
           <p className="mt-1 line-clamp-2 text-[13px] leading-snug text-white/65 sm:text-sm">{item.description}</p>
         )}
         <div className="mt-auto flex items-center justify-between gap-2 pt-2">
-          <span className="text-lg font-bold text-champagne-light">{formatCurrency(getDisplayPrice(item))}</span>
+          <span className="text-lg font-semibold text-white">{formatCurrency(getDisplayPrice(item))}</span>
           <button
             type="button"
             disabled={!item.is_available}
             aria-label={item.is_available ? `Add ${item.name} to cart` : `${item.name} is unavailable`}
             onClick={() => item.is_available && onAdd(item)}
-            className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-accent text-white shadow-[0_6px_20px_rgba(107,34,38,0.45)] transition-transform hover:scale-105 active:scale-95 disabled:cursor-not-allowed disabled:bg-white/10 disabled:text-white/40 disabled:shadow-none"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white text-black transition-transform hover:scale-105 active:scale-95 disabled:cursor-not-allowed disabled:bg-white/10 disabled:text-white/40 disabled:shadow-none"
           >
             <ShoppingBasket size={21} aria-hidden="true" />
           </button>
@@ -84,7 +84,7 @@ export default function HomeMenu({ sections }: { sections: HomeMenuSection[] }) 
   }
 
   return (
-    <section id="menu" className="scroll-mt-20 bg-obsidian px-4 pt-12 pb-section-gap md:px-gutter md:pt-16">
+    <section id="menu" className="scroll-mt-20 bg-black px-4 pt-12 pb-section-gap md:px-gutter md:pt-16">
       <div className="mx-auto max-w-5xl">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -93,7 +93,7 @@ export default function HomeMenu({ sections }: { sections: HomeMenuSection[] }) 
           transition={{ duration: 0.6, ease: "easeOut" }}
           className="text-center"
         >
-          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-champagne">Our menu</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-white/50">Our menu</p>
           <h2 className="mt-3 font-brand text-4xl font-semibold text-white md:text-6xl">Our Food Categories</h2>
           <p className="mt-3 text-sm text-white/60">Tap a category to see every dish in it.</p>
         </motion.div>
@@ -122,8 +122,8 @@ export default function HomeMenu({ sections }: { sections: HomeMenuSection[] }) 
                         <span
                           className={`relative grid h-16 w-16 place-items-center overflow-hidden rounded-full border bg-white/[0.06] backdrop-blur-md transition-all duration-300 sm:h-20 sm:w-20 ${
                             isActive
-                              ? "-translate-y-1 border-accent shadow-[0_0_0_3px_rgba(107,34,38,0.55),0_10px_30px_rgba(107,34,38,0.5)]"
-                              : "border-white/15 group-hover:-translate-y-0.5 group-hover:border-champagne/60"
+                              ? "-translate-y-1 border-white shadow-[0_0_0_3px_rgba(255,255,255,0.18)]"
+                              : "border-white/15 group-hover:-translate-y-0.5 group-hover:border-white/50"
                           }`}
                         >
                           {photo ? (
@@ -135,7 +135,7 @@ export default function HomeMenu({ sections }: { sections: HomeMenuSection[] }) 
                               className={`object-cover transition-transform duration-500 ${isActive ? "scale-110" : "group-hover:scale-105"}`}
                             />
                           ) : (
-                            <UtensilsCrossed size={24} className="text-champagne/70" aria-hidden="true" />
+                            <UtensilsCrossed size={24} className="text-white/50" aria-hidden="true" />
                           )}
                         </span>
                         <span
@@ -146,7 +146,7 @@ export default function HomeMenu({ sections }: { sections: HomeMenuSection[] }) 
                           {category.name}
                         </span>
                         <span
-                          className={`h-0.5 rounded-full bg-accent transition-all duration-300 ${isActive ? "w-6" : "w-0"}`}
+                          className={`h-0.5 rounded-full bg-white transition-all duration-300 ${isActive ? "w-6" : "w-0"}`}
                           aria-hidden="true"
                         />
                       </button>
@@ -177,7 +177,7 @@ export default function HomeMenu({ sections }: { sections: HomeMenuSection[] }) 
         <div className="mt-10 flex justify-center">
           <Link
             href="/menu"
-            className="group inline-flex items-center gap-2 rounded-full bg-accent px-8 py-3.5 text-base font-semibold text-white shadow-[0_10px_30px_rgba(107,34,38,0.45)] transition-colors hover:bg-accent-dark"
+            className="group inline-flex items-center gap-2 rounded-full bg-white px-8 py-3.5 text-base font-semibold text-black transition-colors hover:bg-white/85"
           >
             See Full Menu
             <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" aria-hidden="true" />
