@@ -18,9 +18,19 @@ const playfair = localFont({
 });
 
 const cormorant = localFont({
-  src: "./fonts/cormorant-garamond-latin-variable.woff2",
-  weight: "500 700",
+  src: [
+    { path: "./fonts/cormorant-garamond-latin-variable.woff2", weight: "300 700", style: "normal" },
+    { path: "./fonts/cormorant-garamond-latin-italic-variable.woff2", weight: "300 700", style: "italic" },
+  ],
   variable: "--font-cormorant",
+  display: "swap",
+});
+
+// Handwritten accent, used sparingly (hero note).
+const caveat = localFont({
+  src: "./fonts/caveat-latin-variable.woff2",
+  weight: "400 700",
+  variable: "--font-caveat",
   display: "swap",
 });
 
@@ -108,7 +118,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`${inter.variable} ${playfair.variable} ${cormorant.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${inter.variable} ${playfair.variable} ${cormorant.variable} ${caveat.variable}`}>
       <head>
         <link rel="preconnect" href="https://images.unsplash.com" />
         <link rel="dns-prefetch" href="https://images.unsplash.com" />

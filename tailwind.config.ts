@@ -43,6 +43,7 @@ const config: Config = {
         display: ["Playfair Display", "serif"],
         body: ["Inter", "sans-serif"],
         brand: ["var(--font-cormorant)", "Playfair Display", "serif"],
+        script: ["var(--font-caveat)", "cursive"],
       },
       borderRadius: {
         DEFAULT: "0.5rem",
