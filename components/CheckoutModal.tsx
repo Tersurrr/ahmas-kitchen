@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
 import { X } from "lucide-react";
 import { useCart } from "@/store/cart";
-import { formatCurrency, getWhatsAppOrderUrl } from "@/lib/whatsapp";
+import { CASH_APP_TAG, CASH_APP_URL, formatCurrency, getWhatsAppOrderUrl } from "@/lib/whatsapp";
 import type { CartItem, FulfillmentType } from "@/lib/types";
 
 type OrderResponse = {
@@ -202,9 +202,25 @@ export default function CheckoutModal({
               >
                 {submitting ? "Sending to WhatsApp…" : "Place Order via WhatsApp"}
               </button>
-              <p className="text-xs text-center text-on-surface-variant">
-                No online payment. You&apos;ll finalize payment directly with Amahs kitchen after confirming your order.
-              </p>
+              <div className="rounded-lg border border-outline-variant/40 bg-surface-container-low px-4 py-3">
+                <div className="flex items-center justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="text-xs font-bold uppercase tracking-wide text-on-surface-variant">How to pay</p>
+                    <p className="mt-0.5 text-sm font-semibold text-primary">Cash App: {CASH_APP_TAG}</p>
+                  </div>
+                  <a
+                    href={CASH_APP_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="shrink-0 rounded-full border border-primary px-3.5 py-1.5 text-xs font-semibold text-primary transition-colors hover:bg-primary hover:text-on-primary"
+                  >
+                    Open Cash App
+                  </a>
+                </div>
+                <p className="mt-2 text-xs text-on-surface-variant">
+                  Please pay once we confirm your order on WhatsApp.
+                </p>
+              </div>
             </div>
           </motion.div>
         </>
