@@ -35,8 +35,8 @@ const config: Config = {
         background: "#FFF7E8",
       },
       fontFamily: {
-        display: ["Playfair Display", "serif"],
-        body: ["Inter", "sans-serif"],
+        display: ["var(--font-playfair)", "Playfair Display", "serif"],
+        body: ["var(--font-inter)", "Inter", "sans-serif"],
         brand: ["var(--font-cormorant)", "Playfair Display", "serif"],
       },
       borderRadius: {
