@@ -102,8 +102,7 @@ export default function Footer() {
               Hours
             </h2>
             <p className="text-sm text-on-surface-variant mb-2">Pickup: Mon–Fri, 6:45pm – 9:45pm</p>
-            <p className="text-sm text-on-surface-variant mb-2">Pickup: Sat–Sun, 10am – 9pm</p>
-            <p className="text-sm text-on-surface-variant">Delivery: Tue–Sun, 12pm – 6pm</p>
+            <p className="text-sm text-on-surface-variant">Pickup: Sat–Sun, 10am – 9pm</p>
 
             <h2 className="text-xs font-bold tracking-widest uppercase text-primary mt-8 mb-4">
               We accept
