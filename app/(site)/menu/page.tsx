@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import JsonLd from "@/components/JsonLd";
 import { getCategories, getMenuItems } from "@/lib/data";
+import { formatAvailability } from "@/lib/availability";
 import { sortedOptions } from "@/lib/menu-options";
 import { formatCurrency } from "@/lib/whatsapp";
 import {
@@ -84,6 +85,7 @@ export default async function MenuPage() {
                   {sectionItems.map((item) => {
                     const image = item.menu_images?.[0]?.url;
                     const options = sortedOptions(item);
+                    const availability = formatAvailability(item);
                     return (
                       <li key={item.id} className="py-4 flex gap-4">
                         <div className="flex-1 min-w-0">
@@ -102,6 +104,9 @@ export default async function MenuPage() {
                           </div>
                           {options.length === 1 && (
                             <p className="text-xs text-on-surface-variant">{options[0].name.trim()}</p>
+                          )}
+                          {availability && (
+                            <p className="text-xs font-medium text-on-secondary-container mt-0.5">{availability}</p>
                           )}
                           {item.description && (
                             <p className="text-sm text-on-surface-variant mt-1">{item.description.trim()}</p>

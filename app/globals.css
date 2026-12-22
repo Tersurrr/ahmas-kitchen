@@ -4,12 +4,15 @@
 
 html {
   font-size: 101%;
+  /* No rubber-band bounce past the top or bottom of the page. */
+  overscroll-behavior-y: none;
   scroll-behavior: smooth;
   max-width: 100%;
   overflow-x: clip;
 }
 
 body {
+  overscroll-behavior-y: none;
   margin: 0;
   min-width: 0;
   max-width: 100%;
@@ -147,4 +150,11 @@ body {
     max-width: 100%;
     max-height: 100%;
   }
+}
+
+/* Older iPhones still bounce past the end of the page. Paint the footer color
+   below the footer so the bounce shows footer, not the page behind it.
+   The shadow is moved down by its own size, so it never covers content above. */
+.footer-overscroll {
+  box-shadow: 0 100vh 0 100vh #e5e2e1;
 }

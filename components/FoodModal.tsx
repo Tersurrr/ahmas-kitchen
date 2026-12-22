@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { X, Minus, Plus } from "lucide-react";
+import { formatAvailability } from "@/lib/availability";
 import type { MenuItem } from "@/lib/types";
 import { formatCurrency } from "@/lib/whatsapp";
 import { getDefaultOption, sortedOptions } from "@/lib/menu-options";
@@ -99,6 +100,9 @@ export default function FoodModal({
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <h2 className="font-display text-2xl font-bold text-primary">{item.name}</h2>
+                  {formatAvailability(item) && (
+                    <p className="text-sm font-medium text-on-secondary-container mt-1">{formatAvailability(item)}</p>
+                  )}
                   {item.description && (
                     <p className="text-sm text-on-surface-variant mt-2">{item.description}</p>
                   )}

@@ -32,6 +32,10 @@ export type MenuItem = {
   is_featured: boolean;
   is_available: boolean;
   sort_order: number;
+  /** Days the dish is cooked, 0 = Sunday … 6 = Saturday. Empty or missing: not set. */
+  available_days?: number[] | null;
+  /** Optional time, written as the kitchen wants it shown (e.g. "8–11 AM"). */
+  available_time?: string | null;
   menu_images?: MenuImage[];
   categories?: Category | null;
   menu_item_options?: MenuItemOption[];
