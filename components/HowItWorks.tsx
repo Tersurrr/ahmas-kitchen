@@ -1,11 +1,27 @@
+import type { ReactNode } from "react";
 import { UtensilsCrossed, MousePointerClick, ClipboardList, MessageCircle, BadgeCheck, ChefHat, Truck } from "lucide-react";
+import { CASH_APP_URL } from "@/lib/whatsapp";
 
-const steps = [
+const steps: { icon: typeof UtensilsCrossed; title: string; description: ReactNode }[] = [
   { icon: UtensilsCrossed, title: "Browse the Menu", description: "Explore our full menu of authentic African dishes online" },
   { icon: MousePointerClick, title: "Select & Order", description: "Choose your favorite dishes and click Order Now" },
   { icon: ClipboardList, title: "Share Your Details", description: "Enter your name, delivery address when needed, and any special instructions" },
   { icon: MessageCircle, title: "Sent to WhatsApp", description: "Your order goes straight to Amahs Kitchen via WhatsApp" },
-  { icon: BadgeCheck, title: "Confirmation & Payment", description: "We confirm availability and send payment options Cash App, Zelle, Stripe, or Apple Pay" },
+  { icon: BadgeCheck, title: "Confirmation & Payment", description: (
+      <>
+        We confirm availability and send payment options{" "}
+        <a
+          href={CASH_APP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-semibold text-primary underline underline-offset-2 hover:text-secondary transition-colors"
+        >
+          Cash App
+        </a>
+        , Zelle, Stripe, or Apple Pay
+      </>
+    ),
+  },
   { icon: ChefHat, title: "Freshly Prepared", description: "Once payment is confirmed, your meal is freshly prepared" },
   { icon: Truck, title: "Pickup or Delivery", description: "Collect your order or receive it via our delivery service" },
 ];
