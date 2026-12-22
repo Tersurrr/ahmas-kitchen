@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Mail, Phone, MessageCircle, Facebook, Music2, ShieldCheck } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
+import { CASH_APP_TAG, CASH_APP_URL } from "@/lib/whatsapp";
 
 const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "18572615923";
 const EMAIL = process.env.NEXT_PUBLIC_BUSINESS_EMAIL || "sandrineamah25@gmail.com";
@@ -102,6 +103,18 @@ export default function Footer() {
             </h2>
             <p className="text-sm text-on-surface-variant mb-2">Pickup: Tue–Sun, 11am – 7pm</p>
             <p className="text-sm text-on-surface-variant">Delivery: Tue–Sun, 12pm – 6pm</p>
+
+            <h2 className="text-xs font-bold tracking-widest uppercase text-primary mt-8 mb-4">
+              We accept
+            </h2>
+            <a
+              href={CASH_APP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm font-semibold text-primary hover:text-secondary transition-colors"
+            >
+              Cash App · {CASH_APP_TAG}
+            </a>
           </div>
         </div>
 
