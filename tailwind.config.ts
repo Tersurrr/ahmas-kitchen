@@ -38,6 +38,7 @@ const config: Config = {
         display: ["Playfair Display", "serif"],
         body: ["Inter", "sans-serif"],
         brand: ["var(--font-cormorant)", "Playfair Display", "serif"],
+        dm: ["var(--font-dm-sans)", "sans-serif"],
       },
       borderRadius: {
         DEFAULT: "0.5rem",

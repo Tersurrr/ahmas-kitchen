@@ -2,11 +2,10 @@ import type { Metadata } from "next";
 import Hero from "@/components/Hero";
 import BusinessOverview from "@/components/BusinessOverview";
 import HomeMenu from "@/components/HomeMenu";
-import VideosPreview from "@/components/VideosPreview";
 import AboutSection from "@/components/AboutSection";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
-import { getCategories, getMenuItems, getVideos } from "@/lib/data";
+import { getCategories, getMenuItems } from "@/lib/data";
 import { createPageMetadata, webPageStructuredData } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
 
@@ -28,8 +27,7 @@ export const metadata: Metadata = createPageMetadata({
 });
 
 export default async function HomePage() {
-  const [categories, items, allVideos] = await Promise.all([getCategories(), getMenuItems(), getVideos()]);
-  const videos = allVideos.filter((v) => v.video_url);
+  const [categories, items] = await Promise.all([getCategories(), getMenuItems()]);
   const itemsByCategory = new Map<string, typeof items>();
   for (const item of items) {
     if (!item.category_id) continue;
@@ -74,7 +72,6 @@ export default async function HomePage() {
       <BusinessOverview />
       <div className="cabinet-content">
         <HomeMenu sections={homeSections} />
-        <VideosPreview videos={videos.slice(0, 3)} />
         <AboutSection />
         <Footer />
       </div>
