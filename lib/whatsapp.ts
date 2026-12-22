@@ -3,6 +3,10 @@ import type { CartItem, FulfillmentType } from "./types";
 export const WHATSAPP_NUMBER =
   process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "18572615923";
 
+/** Cash App account customers pay after the order is confirmed on WhatsApp. */
+export const CASH_APP_TAG = "$Amahskitchen";
+export const CASH_APP_URL = "https://cash.app/$Amahskitchen";
+
 export function formatCurrency(amount: number) {
   return new Intl.NumberFormat("en-US", {
     style: "currency",
@@ -60,6 +64,7 @@ export function buildWhatsAppMessage(
   }
 
   lines.push("", `*Total: ${formatCurrency(total)}*`);
+  lines.push(`*Payment:* Cash App ${CASH_APP_TAG}`);
   return lines.join("\n");
 }
 

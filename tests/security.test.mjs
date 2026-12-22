@@ -138,6 +138,7 @@ test("WhatsApp output includes the server reference and flattens injected lines"
   assert.doesNotMatch(message, /Jane\n/);
   assert.doesNotMatch(message, /Preferred\s+(Date|Time)/i);
   assert.match(message, /\*Total: \$40\.00\*/);
+  assert.match(message, /\*Payment:\* Cash App \$Amahskitchen/);
 });
 
 test("pickup WhatsApp orders omit the phone number", () => {
