@@ -5,6 +5,7 @@ import { useState } from "react";
 import type { Category, MenuItem } from "@/lib/types";
 import { formatCurrency } from "@/lib/whatsapp";
 import { getDefaultOption, getDisplayPrice, requiresOptionSelection } from "@/lib/menu-options";
+import { formatAvailability } from "@/lib/availability";
 import { useCart } from "@/store/cart";
 import FoodModal from "./FoodModal";
 
@@ -39,9 +40,7 @@ export default function HomeMenu({ sections }: { sections: HomeMenuSection[] }) 
     >
       <div className={`flex items-end justify-between gap-4 ${hasItems ? "mb-10" : ""}`}>
         <div>
-          <span className="text-sm font-bold tracking-widest uppercase text-secondary">Order with ease</span>
-          <h2 className="mt-2 font-display text-3xl font-bold text-primary md:text-4xl">Menu</h2>
-          <p className="mt-2 text-sm text-on-surface-variant">Choose a meal and add it to your cart in one tap.</p>
+          <h2 className="font-display text-3xl font-bold text-primary md:text-4xl">From our kitchen</h2>
         </div>
         <Link
           href="/menu"
@@ -65,6 +64,7 @@ export default function HomeMenu({ sections }: { sections: HomeMenuSection[] }) 
                     <li key={item.id} className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-2 py-3 first:pt-1 last:pb-1 md:gap-2.5">
                       <div className="min-w-0 flex-1">
                         <p className="text-base font-semibold text-primary">{item.name}</p>
+                        <AvailabilityLine item={item} className="mt-0.5" />
                         {item.description && <p className="mt-0.5 truncate text-[13px] text-on-surface-variant md:text-xs">{item.description}</p>}
                       </div>
                       <span className="shrink-0 whitespace-nowrap text-base font-semibold text-primary">{formatCurrency(getDisplayPrice(item))}</span>
@@ -91,4 +91,10 @@ export default function HomeMenu({ sections }: { sections: HomeMenuSection[] }) 
       )}
     </section>
   );
+}
+
+function AvailabilityLine({ item, className = "" }: { item: MenuItem; className?: string }) {
+  const text = formatAvailability(item);
+  if (!text) return null;
+  return <p className={`text-[13px] font-medium text-on-secondary-container md:text-xs ${className}`}>{text}</p>;
 }

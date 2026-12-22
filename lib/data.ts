@@ -49,16 +49,27 @@ export async function getCategories(): Promise<Category[]> {
   return (await getAllCategories()).filter((category) => !isHiddenCategory(category.name));
 }
 
+const MENU_ITEM_COLUMNS =
+  "id, name, description, ingredients, price, category_id, is_featured, is_available, sort_order, menu_images(id, menu_item_id, url, sort_order), menu_item_options(id, menu_item_id, name, price, sort_order, is_default)";
+const AVAILABILITY_COLUMNS = ", available_days, available_time";
+
+async function selectMenuItems(columns: string) {
+  return publicSupabase!
+    .from("menu_items")
+    .select(columns)
+    .order("sort_order", { ascending: true })
+    .order("sort_order", { ascending: true, referencedTable: "menu_item_options" });
+}
+
 export async function getMenuItems(): Promise<MenuItem[]> {
   if (!publicSupabase) return [];
   try {
-    const { data, error } = await publicSupabase
-      .from("menu_items")
-      .select(
-        "id, name, description, ingredients, price, category_id, is_featured, is_available, sort_order, menu_images(id, menu_item_id, url, sort_order), menu_item_options(id, menu_item_id, name, price, sort_order, is_default)"
-      )
-      .order("sort_order", { ascending: true })
-      .order("sort_order", { ascending: true, referencedTable: "menu_item_options" });
+    let { data, error } = await selectMenuItems(MENU_ITEM_COLUMNS + AVAILABILITY_COLUMNS);
+    if (error) {
+      // The day/time columns come from migration 20261222120000_menu_item_availability.
+      // Until it has run, load the menu without them rather than showing an empty menu.
+      ({ data, error } = await selectMenuItems(MENU_ITEM_COLUMNS));
+    }
     if (error || !data) return [];
     const hiddenCategoryIds = new Set(
       (await getAllCategories()).filter((category) => isHiddenCategory(category.name)).map((category) => category.id)

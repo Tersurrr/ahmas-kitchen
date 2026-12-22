@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/client";
 import type { Category, MenuItem } from "@/lib/types";
 import { formatCurrency } from "@/lib/whatsapp";
 import { Plus, Pencil, Trash2, X, UploadCloud } from "lucide-react";
+import { WEEK_DAYS, formatAvailability, normalizeDays } from "@/lib/availability";
 import { IMAGE_INPUT_ACCEPT, prepareImageForUpload, safeStorageName } from "@/lib/client-media";
 
 type OptionFormRow = {
@@ -24,6 +25,8 @@ type FormState = {
   category_id: string;
   is_featured: boolean;
   is_available: boolean;
+  available_days: number[];
+  available_time: string;
   images: string[]; // existing image URLs
   options: OptionFormRow[];
 };
@@ -36,6 +39,8 @@ const emptyForm: FormState = {
   category_id: "",
   is_featured: false,
   is_available: true,
+  available_days: [],
+  available_time: "",
   images: [],
   options: [],
 };
@@ -51,19 +56,23 @@ export default function AdminMenuPage() {
   const [unsavedPhotos, setUnsavedPhotos] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
+  // False until the database has the day/time columns (migration 20261222120000).
+  const [availabilityReady, setAvailabilityReady] = useState(false);
 
   const supabase = useMemo(() => createClient(), []);
 
   const load = useCallback(async () => {
     setLoading(true);
-    const [itemsRes, categoriesRes] = await Promise.all([
+    const [itemsRes, categoriesRes, availabilityRes] = await Promise.all([
       supabase
         .from("menu_items")
         .select("*, menu_images(*), menu_item_options(*)")
         .order("sort_order")
         .order("sort_order", { ascending: true, referencedTable: "menu_item_options" }),
       supabase.from("categories").select("*").order("sort_order"),
+      supabase.from("menu_items").select("available_days").limit(1),
     ]);
+    setAvailabilityReady(!availabilityRes.error);
     setItems((itemsRes.data as unknown as MenuItem[]) || []);
     setCategories((categoriesRes.data as Category[]) || []);
     setLoading(false);
@@ -90,6 +99,8 @@ export default function AdminMenuPage() {
       category_id: item.category_id || "",
       is_featured: item.is_featured,
       is_available: item.is_available,
+      available_days: normalizeDays(item.available_days),
+      available_time: item.available_time || "",
       images: item.menu_images?.map((i) => i.url) || [],
       options: (item.menu_item_options || [])
         .slice()
@@ -99,6 +110,15 @@ export default function AdminMenuPage() {
     setError("");
     setUnsavedPhotos(false);
     setFormOpen(true);
+  }
+
+  function toggleDay(day: number) {
+    setForm((f) => ({
+      ...f,
+      available_days: f.available_days.includes(day)
+        ? f.available_days.filter((d) => d !== day)
+        : normalizeDays([...f.available_days, day]),
+    }));
   }
 
   function addOption() {
@@ -239,6 +259,12 @@ export default function AdminMenuPage() {
         category_id: form.category_id || null,
         is_featured: form.is_featured,
         is_available: form.is_available,
+        ...(availabilityReady
+          ? {
+              available_days: normalizeDays(form.available_days),
+              available_time: form.available_time.trim() || null,
+            }
+          : {}),
       };
 
       let itemId = form.id;
@@ -377,6 +403,9 @@ export default function AdminMenuPage() {
                     {item.menu_item_options.length} option{item.menu_item_options.length > 1 ? "s" : ""}
                   </p>
                 )}
+                {formatAvailability(item) && (
+                  <p className="text-[11px] font-medium text-on-secondary-container mt-0.5">{formatAvailability(item)}</p>
+                )}
                 <p className="text-xs text-on-surface-variant mt-1 line-clamp-2">{item.description}</p>
                 <div className="flex items-center justify-between mt-4">
                   <button
@@ -468,6 +497,59 @@ export default function AdminMenuPage() {
                   Available
                 </label>
               </div>
+
+              <fieldset disabled={!availabilityReady} className="disabled:opacity-60">
+                <legend className="text-xs font-semibold uppercase tracking-wide text-on-surface-variant mb-2">
+                  Days we cook this
+                </legend>
+                <div className="flex flex-wrap gap-1.5">
+                  {WEEK_DAYS.map((day) => {
+                    const selected = form.available_days.includes(day.value);
+                    return (
+                      <button
+                        key={day.value}
+                        type="button"
+                        aria-pressed={selected}
+                        aria-label={day.long}
+                        onClick={() => toggleDay(day.value)}
+                        className={`min-w-[2.75rem] rounded-full border px-2.5 py-1.5 text-xs font-semibold transition-colors ${
+                          selected
+                            ? "border-primary bg-primary text-on-primary"
+                            : "border-outline-variant bg-white text-on-surface-variant hover:bg-surface-container-low"
+                        }`}
+                      >
+                        {day.short}
+                      </button>
+                    );
+                  })}
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setForm((f) => ({
+                        ...f,
+                        available_days: f.available_days.length === 7 ? [] : WEEK_DAYS.map((d) => d.value),
+                      }))
+                    }
+                    className="px-2 text-xs font-semibold text-secondary hover:underline"
+                  >
+                    {form.available_days.length === 7 ? "Clear" : "Every day"}
+                  </button>
+                </div>
+                <input
+                  value={form.available_time}
+                  onChange={(e) => setForm({ ...form, available_time: e.target.value })}
+                  maxLength={60}
+                  placeholder="Time (optional), e.g. 8–11 AM"
+                  className="mt-2 w-full rounded-lg border border-outline-variant bg-surface-container-low px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-secondary"
+                />
+                <p className="mt-1.5 text-xs text-on-surface-variant">
+                  {!availabilityReady
+                    ? "Days can be set once the website's database update is done."
+                    : formatAvailability(form)
+                      ? <>Customers see: <span className="font-semibold text-on-secondary-container">{formatAvailability(form)}</span></>
+                      : "Leave empty to show no days."}
+                </p>
+              </fieldset>
 
               <div>
                 <div className="flex items-center justify-between mb-2">
