@@ -115,7 +115,7 @@ export default function Footer() {
             >
               Cash App · {CASH_APP_TAG}
             </a>
-            <p className="text-sm text-on-surface-variant mt-2">Zelle, Stripe, Apple Pay</p>
+            <p className="text-sm text-on-surface-variant mt-2">Zelle, card and cash</p>
           </div>
         </div>
 

@@ -18,7 +18,7 @@ const steps: { icon: typeof UtensilsCrossed; title: string; description: ReactNo
         >
           Cash App
         </a>
-        , Zelle, Stripe, or Apple Pay
+        , Zelle, card, or cash
       </>
     ),
   },
