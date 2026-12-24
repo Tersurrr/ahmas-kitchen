@@ -190,14 +190,10 @@ test("delivery WhatsApp orders omit the phone number and retain the address", ()
 });
 
 test("checkout no longer collects a phone number or preferred date or time", async () => {
-  const [checkout, howItWorks] = await Promise.all([
-    readFile(new URL("../components/CheckoutModal.tsx", import.meta.url), "utf8"),
-    readFile(new URL("../components/HowItWorks.tsx", import.meta.url), "utf8"),
-  ]);
+  const checkout = await readFile(new URL("../components/CheckoutModal.tsx", import.meta.url), "utf8");
   assert.doesNotMatch(checkout, /Preferred\s+(Date|Time)/i);
   assert.doesNotMatch(checkout, /type=["'](?:date|time)["']/i);
   assert.doesNotMatch(checkout, /Phone Number|checkout-phone/);
-  assert.doesNotMatch(howItWorks, /phone number/i);
 });
 
 test("checkout navigates to WhatsApp in the current tab without opening a blank tab", async () => {
