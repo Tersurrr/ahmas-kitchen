@@ -170,7 +170,6 @@ export function siteStructuredData() {
         },
         priceRange: siteConfig.priceRange,
         currenciesAccepted: "USD",
-        paymentAccepted: "Cash App, Zelle, Stripe, Apple Pay",
         servesCuisine: cuisineTypes,
         slogan: "Authentic African Cuisine, Freshly Prepared",
         knowsAbout: [

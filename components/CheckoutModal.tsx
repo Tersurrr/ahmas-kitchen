@@ -218,7 +218,7 @@ export default function CheckoutModal({
                   </a>
                 </div>
                 <p className="mt-2 text-xs text-on-surface-variant">
-                  We also take Zelle, Stripe and Apple Pay. We&apos;ll send those details on WhatsApp.
+                  We also take Zelle, card and cash. We&apos;ll send the details on WhatsApp.
                 </p>
                 <p className="mt-1 text-xs text-on-surface-variant">
                   Please pay once we confirm your order on WhatsApp.
