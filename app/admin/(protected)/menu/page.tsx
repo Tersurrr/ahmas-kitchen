@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { createClient } from "@/lib/supabase/client";
+import { readAdminCache, writeAdminCache, useBodyScrollLock, useScrollMemory } from "@/lib/admin-ui";
 import type { Category, MenuItem } from "@/lib/types";
 import { formatCurrency } from "@/lib/whatsapp";
 import { Plus, Pencil, Trash2, X, UploadCloud } from "lucide-react";
@@ -45,10 +46,14 @@ const emptyForm: FormState = {
   options: [],
 };
 
+type MenuCache = { items: MenuItem[]; categories: Category[]; availabilityReady: boolean };
+
 export default function AdminMenuPage() {
-  const [items, setItems] = useState<MenuItem[]>([]);
-  const [categories, setCategories] = useState<Category[]>([]);
-  const [loading, setLoading] = useState(true);
+  const cached = readAdminCache<MenuCache>("menu");
+  const [items, setItems] = useState<MenuItem[]>(cached?.items ?? []);
+  const [categories, setCategories] = useState<Category[]>(cached?.categories ?? []);
+  const [loading, setLoading] = useState(!cached);
+  const [notice, setNotice] = useState("");
   const [formOpen, setFormOpen] = useState(false);
   const [form, setForm] = useState<FormState>(emptyForm);
   const [uploading, setUploading] = useState(false);
@@ -57,12 +62,12 @@ export default function AdminMenuPage() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   // False until the database has the day/time columns (migration 20261222120000).
-  const [availabilityReady, setAvailabilityReady] = useState(false);
+  const [availabilityReady, setAvailabilityReady] = useState(cached?.availabilityReady ?? false);
 
   const supabase = useMemo(() => createClient(), []);
 
+  // Refreshes quietly: the list stays on screen, so saving never jumps the page to the top.
   const load = useCallback(async () => {
-    setLoading(true);
     const [itemsRes, categoriesRes, availabilityRes] = await Promise.all([
       supabase
         .from("menu_items")
@@ -72,15 +77,30 @@ export default function AdminMenuPage() {
       supabase.from("categories").select("*").order("sort_order"),
       supabase.from("menu_items").select("available_days").limit(1),
     ]);
-    setAvailabilityReady(!availabilityRes.error);
-    setItems((itemsRes.data as unknown as MenuItem[]) || []);
-    setCategories((categoriesRes.data as Category[]) || []);
+    const next: MenuCache = {
+      items: (itemsRes.data as unknown as MenuItem[]) || [],
+      categories: (categoriesRes.data as Category[]) || [],
+      availabilityReady: !availabilityRes.error,
+    };
+    writeAdminCache("menu", next);
+    setAvailabilityReady(next.availabilityReady);
+    setItems(next.items);
+    setCategories(next.categories);
     setLoading(false);
   }, [supabase]);
 
   useEffect(() => {
     void load();
   }, [load]);
+
+  useScrollMemory("menu", !loading);
+  useBodyScrollLock(formOpen);
+
+  useEffect(() => {
+    if (!notice) return;
+    const timer = setTimeout(() => setNotice(""), 3500);
+    return () => clearTimeout(timer);
+  }, [notice]);
 
   function openNew() {
     setForm(emptyForm);
@@ -318,7 +338,8 @@ export default function AdminMenuPage() {
 
       setFormOpen(false);
       setUnsavedPhotos(false);
-      load();
+      setNotice(`Saved ${form.name.trim() || "the item"}. The website shows the change right away.`);
+      await load();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong while saving. Please try again.");
     } finally {
@@ -429,8 +450,17 @@ export default function AdminMenuPage() {
         )}
       </div>
 
+      {notice && (
+        <div
+          role="status"
+          className="fixed inset-x-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-[60] mx-auto max-w-md rounded-xl bg-primary px-4 py-3 text-sm font-semibold text-on-primary shadow-modal"
+        >
+          {notice}
+        </div>
+      )}
+
       {formOpen && (
-        <div className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center px-4 py-8 overflow-y-auto">
+        <div className="fixed inset-0 bg-black/40 z-50 overscroll-contain flex items-center justify-center px-4 py-8 overflow-y-auto">
           <div className="bg-white rounded-xl shadow-modal w-full max-w-lg p-6 my-auto">
             <div className="flex items-center justify-between mb-4">
               <h2 className="font-semibold text-primary">{form.id ? "Edit Item" : "New Item"}</h2>

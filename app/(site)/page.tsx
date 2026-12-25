@@ -9,10 +9,9 @@ import { getCategories, getMenuItems } from "@/lib/data";
 import { createPageMetadata, webPageStructuredData } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
 
-// Menu/category/video data changes rarely; revalidate once a minute instead of
-// hitting Supabase on every request (this route reads cookies via the
-// Supabase server client, which otherwise forces fully dynamic rendering).
-export const revalidate = 60;
+// Always render the current menu. A timed cache (revalidate = 60) left Netlify
+// serving a day-old copy, so price changes saved in the admin never appeared here.
+export const dynamic = "force-dynamic";
 
 const title = "Amahs Kitchen | Authentic African Restaurant in Massachusetts";
 const description = siteConfig.ownerName

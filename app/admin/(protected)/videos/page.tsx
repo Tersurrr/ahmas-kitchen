@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { createClient } from "@/lib/supabase/client";
+import { readAdminCache, writeAdminCache, useBodyScrollLock, useScrollMemory } from "@/lib/admin-ui";
 import type { Video } from "@/lib/types";
 import { Plus, Pencil, Trash2, X, UploadCloud } from "lucide-react";
 import {
@@ -24,8 +25,9 @@ type FormState = {
 const emptyForm: FormState = { title: "", description: "", video_url: "", thumbnail_url: "" };
 
 export default function AdminVideosPage() {
-  const [videos, setVideos] = useState<Video[]>([]);
-  const [loading, setLoading] = useState(true);
+  const cached = readAdminCache<Video[]>("videos");
+  const [videos, setVideos] = useState<Video[]>(cached ?? []);
+  const [loading, setLoading] = useState(!cached);
   const [formOpen, setFormOpen] = useState(false);
   const [form, setForm] = useState<FormState>(emptyForm);
   const [uploadingVideo, setUploadingVideo] = useState(false);
@@ -37,15 +39,19 @@ export default function AdminVideosPage() {
   const supabase = useMemo(() => createClient(), []);
 
   const load = useCallback(async () => {
-    setLoading(true);
     const { data } = await supabase.from("videos").select("*").order("sort_order");
-    setVideos((data as Video[]) || []);
+    const next = (data as Video[]) || [];
+    writeAdminCache("videos", next);
+    setVideos(next);
     setLoading(false);
   }, [supabase]);
 
   useEffect(() => {
     void load();
   }, [load]);
+
+  useScrollMemory("videos", !loading);
+  useBodyScrollLock(formOpen);
 
   function openNew() {
     setForm(emptyForm);

@@ -2,14 +2,16 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
+import { readAdminCache, writeAdminCache, useBodyScrollLock, useScrollMemory } from "@/lib/admin-ui";
 import type { OrderRecord } from "@/lib/types";
 import { formatCurrency } from "@/lib/whatsapp";
 import { toCsv } from "@/lib/csv";
 import { Search, Download, Trash2, X } from "lucide-react";
 
 export default function AdminOrdersPage() {
-  const [orders, setOrders] = useState<OrderRecord[]>([]);
-  const [loading, setLoading] = useState(true);
+  const cached = readAdminCache<OrderRecord[]>("orders");
+  const [orders, setOrders] = useState<OrderRecord[]>(cached ?? []);
+  const [loading, setLoading] = useState(!cached);
   const [search, setSearch] = useState("");
   const [dateFilter, setDateFilter] = useState("");
   const [selected, setSelected] = useState<OrderRecord | null>(null);
@@ -17,18 +19,22 @@ export default function AdminOrdersPage() {
   const supabase = useMemo(() => createClient(), []);
 
   const load = useCallback(async () => {
-    setLoading(true);
     const { data } = await supabase
       .from("orders")
       .select("*, order_items(*)")
       .order("created_at", { ascending: false });
-    setOrders((data as unknown as OrderRecord[]) || []);
+    const next = (data as unknown as OrderRecord[]) || [];
+    writeAdminCache("orders", next);
+    setOrders(next);
     setLoading(false);
   }, [supabase]);
 
   useEffect(() => {
     void load();
   }, [load]);
+
+  useScrollMemory("orders", !loading);
+  useBodyScrollLock(!!selected);
 
   const filtered = useMemo(() => {
     return orders.filter((o) => {
