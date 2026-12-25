@@ -436,7 +436,7 @@ export default function AdminMenuPage() {
                     Mark {item.is_available ? "Unavailable" : "Available"}
                   </button>
                   <div className="flex gap-1">
-                    <button onClick={() => openEdit(item)} className="p-2 hover:bg-surface-container-low rounded-lg text-on-surface-variant">
+                    <button onClick={() => openEdit(item)} aria-label={`Edit ${item.name}`} className="p-2 hover:bg-surface-container-low rounded-lg text-on-surface-variant">
                       <Pencil size={15} />
                     </button>
                     <button onClick={() => handleDelete(item.id)} className="p-2 hover:bg-red-50 rounded-lg text-red-600">
@@ -489,14 +489,25 @@ export default function AdminMenuPage() {
                 className="w-full rounded-lg border border-outline-variant bg-surface-container-low px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-secondary"
               />
               <div className="grid grid-cols-2 gap-3">
-                <input
-                  type="number"
-                  step="0.01"
-                  value={form.price}
-                  onChange={(e) => setForm({ ...form, price: e.target.value })}
-                  placeholder={form.options.length > 0 ? "Price (unused — options set the price)" : "Price"}
-                  className="w-full rounded-lg border border-outline-variant bg-surface-container-low px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-secondary"
-                />
+                <label className="block">
+                  <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-on-surface-variant">
+                    {form.options.length > 0 ? "Price (options set it)" : "Price ($)"}
+                  </span>
+                  <input
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    inputMode="decimal"
+                    value={form.price}
+                    onChange={(e) => setForm({ ...form, price: e.target.value })}
+                    placeholder="0.00"
+                    className="w-full rounded-lg border border-outline-variant bg-surface-container-low px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-secondary"
+                  />
+                </label>
+                <label className="block">
+                  <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-on-surface-variant">
+                    Category
+                  </span>
                 <select
                   value={form.category_id}
                   onChange={(e) => setForm({ ...form, category_id: e.target.value })}
@@ -507,6 +518,7 @@ export default function AdminMenuPage() {
                     <option key={c.id} value={c.id}>{c.name}</option>
                   ))}
                 </select>
+                </label>
               </div>
 
               <div className="flex gap-6">
