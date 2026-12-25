@@ -2,12 +2,14 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
+import { readAdminCache, writeAdminCache, useBodyScrollLock, useScrollMemory } from "@/lib/admin-ui";
 import type { Category } from "@/lib/types";
 import { Plus, Pencil, Trash2, GripVertical, X } from "lucide-react";
 
 export default function AdminCategoriesPage() {
-  const [categories, setCategories] = useState<Category[]>([]);
-  const [loading, setLoading] = useState(true);
+  const cached = readAdminCache<Category[]>("categories");
+  const [categories, setCategories] = useState<Category[]>(cached ?? []);
+  const [loading, setLoading] = useState(!cached);
   const [editing, setEditing] = useState<Category | null>(null);
   const [formOpen, setFormOpen] = useState(false);
   const [name, setName] = useState("");
@@ -15,15 +17,19 @@ export default function AdminCategoriesPage() {
   const supabase = useMemo(() => createClient(), []);
 
   const load = useCallback(async () => {
-    setLoading(true);
     const { data } = await supabase.from("categories").select("*").order("sort_order");
-    setCategories((data as Category[]) || []);
+    const next = (data as Category[]) || [];
+    writeAdminCache("categories", next);
+    setCategories(next);
     setLoading(false);
   }, [supabase]);
 
   useEffect(() => {
     void load();
   }, [load]);
+
+  useScrollMemory("categories", !loading);
+  useBodyScrollLock(formOpen);
 
   function openNew() {
     setEditing(null);

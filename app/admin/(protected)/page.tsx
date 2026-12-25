@@ -11,13 +11,17 @@ import {
   UtensilsCrossed,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import { readAdminCache, writeAdminCache, useScrollMemory } from "@/lib/admin-ui";
 import { formatCurrency } from "@/lib/whatsapp";
 import type { OrderRecord } from "@/lib/types";
 
+const emptyStats = { items: 0, categories: 0, videos: 0, orders: 0 };
+
 export default function AdminOverviewPage() {
-  const [stats, setStats] = useState({ items: 0, categories: 0, videos: 0, orders: 0 });
-  const [recentOrders, setRecentOrders] = useState<OrderRecord[]>([]);
-  const [loading, setLoading] = useState(true);
+  const cached = readAdminCache<{ stats: typeof emptyStats; recentOrders: OrderRecord[] }>("overview");
+  const [stats, setStats] = useState(cached?.stats ?? emptyStats);
+  const [recentOrders, setRecentOrders] = useState<OrderRecord[]>(cached?.recentOrders ?? []);
+  const [loading, setLoading] = useState(!cached);
 
   useEffect(() => {
     async function loadDashboard() {
@@ -30,18 +34,23 @@ export default function AdminOverviewPage() {
         supabase.from("orders").select("*").order("created_at", { ascending: false }).limit(6),
       ]);
 
-      setStats({
+      const nextStats = {
         items: itemsRes.count || 0,
         categories: categoriesRes.count || 0,
         videos: videosRes.count || 0,
         orders: ordersRes.count || 0,
-      });
-      setRecentOrders((recentRes.data as OrderRecord[]) || []);
+      };
+      const nextRecent = (recentRes.data as OrderRecord[]) || [];
+      writeAdminCache("overview", { stats: nextStats, recentOrders: nextRecent });
+      setStats(nextStats);
+      setRecentOrders(nextRecent);
       setLoading(false);
     }
 
     loadDashboard();
   }, []);
+
+  useScrollMemory("overview", !loading);
 
   const cards = [
     { label: "Menu items", value: stats.items, icon: UtensilsCrossed, href: "/admin/menu" },
