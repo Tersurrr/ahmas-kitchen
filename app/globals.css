@@ -7,6 +7,9 @@ html {
   /* No rubber-band bounce past the top or bottom of the page. */
   overscroll-behavior-y: none;
   scroll-behavior: smooth;
+  /* Quick repeated taps (like + twice) must not trigger iPhone double-tap zoom.
+     Pinch-to-zoom still works for anyone who needs it. */
+  touch-action: manipulation;
   max-width: 100%;
   overflow-x: clip;
 }
@@ -157,4 +160,14 @@ body {
    The shadow is moved down by its own size, so it never covers content above. */
 .footer-overscroll {
   box-shadow: 0 100vh 0 100vh #e5e2e1;
+}
+
+/* iPhone Safari zooms in, and stays zoomed and shifted sideways, whenever a text
+   field smaller than 16px is tapped. Keep every field at 16px on phones. */
+@media (max-width: 767px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
 }
